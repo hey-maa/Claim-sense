@@ -1,0 +1,32 @@
+[project]
+name = "claimsense"
+version = "0.1.0"
+description = "LangGraph agent that pre-checks Indian health-insurance claims before filing"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "langchain-google-genai>=4.6.0",
+    "langgraph>=1.3.3",
+    "langgraph-checkpoint-postgres>=3.3.0",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pypdf>=7.3.1",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "streamlit>=1.68.0",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+link-mode = "copy"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "reportlab>=5.1.3",
+]
