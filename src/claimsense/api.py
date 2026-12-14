@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, Security, UploadFile
+from fastapi.responses import RedirectResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
@@ -86,6 +87,10 @@ def create_app(checkpointer=None, extractor: Extractor | None = None) -> FastAPI
                 raise HTTPException(415, f"{f.filename} is not a PDF")
             uploads.append(service.Upload(filename=f.filename or "upload.pdf", text=service.pdf_text(data)))
         return uploads
+
+    @app.get("/", include_in_schema=False)
+    def root():
+        return RedirectResponse("/docs")
 
     @app.get("/health")
     def health():
