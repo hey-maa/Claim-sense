@@ -14,7 +14,6 @@ dependencies = [
     "pypdf>=7.3.1",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.34",
-    "streamlit>=1.68.0",
     "uvicorn[standard]>=0.57.0",
 ]
 
@@ -24,9 +23,14 @@ build-backend = "uv_build"
 
 [tool.uv]
 link-mode = "copy"
+# local dev installs everything; the Docker image installs only the API deps
+default-groups = ["dev", "ui"]
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "reportlab>=5.1.3",
+]
+ui = [
+    "streamlit>=1.68.0",
 ]

@@ -1,0 +1,12 @@
+# secrets never go into the image; Render supplies them as env vars
+.env
+.env.*
+.git
+.venv
+__pycache__
+.pytest_cache
+eval_results
+tests
+ui
+scripts
+*.md
