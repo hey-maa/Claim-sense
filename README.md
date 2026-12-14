@@ -2,7 +2,7 @@
 
 **A LangGraph agent that pre-checks Indian health-insurance claims before they are filed:** it finds missing documents, applies the policy's clauses, and estimates the payout, pausing for days if a document is missing and resuming exactly where it stopped.
 
-**Live demo:** _UI link coming soon_ · **API docs:** _API link coming soon_
+**Live demo:** [healthpolicy-claimsense.streamlit.app](https://healthpolicy-claimsense.streamlit.app) · **API docs:** [claimsense-api.onrender.com/docs](https://claimsense-api.onrender.com/docs)
 <sub>Hosted on free tiers: the first request after a quiet spell can take ~1 minute while the API wakes up. All data is synthetic.</sub>
 
 ---
