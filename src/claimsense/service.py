@@ -36,6 +36,23 @@ def postgres_checkpointer() -> Iterator[Any]:
         yield saver
 
 
+@contextmanager
+def postgres_pool_checkpointer(max_size: int = 5) -> Iterator[Any]:
+    """For the API: a pool, because concurrent requests must not share one connection."""
+    from langgraph.checkpoint.postgres import PostgresSaver
+    from psycopg.rows import dict_row
+    from psycopg_pool import ConnectionPool
+
+    # Same settings PostgresSaver.from_conn_string uses; prepare_threshold=0 is
+    # required behind Neon's PgBouncer (pooled) endpoint.
+    kwargs = {"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row}
+    with ConnectionPool(os.environ["DATABASE_URL"], min_size=1, max_size=max_size, kwargs=kwargs,
+                        check=ConnectionPool.check_connection) as pool:
+        saver = PostgresSaver(pool)
+        saver.setup()
+        yield saver
+
+
 def pdf_text(data: bytes | Path) -> str:
     raw = data.read_bytes() if isinstance(data, Path) else data
     return "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(raw)).pages)

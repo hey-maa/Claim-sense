@@ -29,9 +29,10 @@ def render_report(claim: dict, findings: list[Finding], assessment: dict) -> str
         f"Diagnosis: {claim.get('diagnosis')} | Procedure: {claim.get('procedure')}",
         f"Admitted {claim.get('admission_date')}, discharged {claim.get('discharge_date')}"
         + (" | accident" if claim.get("is_accident") else ""),
-        "",
-        "Policy checks:",
     ]
+    if claim.get("reasoning"):
+        lines.append(f"Medical review: {claim['reasoning']}")
+    lines += ["", "Policy checks:"]
     for f in sorted(findings, key=lambda f: ["reject", "deduction", "pass"].index(f["status"])):
         lines.append(f"  [{ICON[f['status']]}] {f['check']}: {f['reason']} (clause {f['clause']})")
 
