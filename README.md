@@ -1,0 +1,135 @@
+# ClaimSense
+
+**A LangGraph agent that pre-checks Indian health-insurance claims before they are filed:** it finds missing documents, applies the policy's clauses, and estimates the payout, pausing for days if a document is missing and resuming exactly where it stopped.
+
+**Live demo:** _UI link coming soon_ · **API docs:** _API link coming soon_
+<sub>Hosted on free tiers: the first request after a quiet spell can take ~1 minute while the API wakes up. All data is synthetic.</sub>
+
+---
+
+## The problem
+
+Many reimbursement claims in India are cut or rejected for reasons the patient could have caught beforehand:
+
+- a **missing document** (pharmacy bill, investigation report, ID proof),
+- a room **above the rent cap**, which triggers a *proportional deduction* on every associated charge, not only the room,
+- a **waiting period** that hasn't ended (e.g. cataract or hernia within 24 months),
+- an **excluded** treatment (cosmetic, dental),
+- **co-pay** and **non-payable consumables**.
+
+ClaimSense reads the policy and the hospital paperwork and answers: *what's missing, which clauses apply, and how much will the insurer pay?*
+
+## How it works
+
+```mermaid
+flowchart LR
+    START((start)) --> classify
+    classify -- "Send x N (parallel)" --> extract
+    extract --> assemble
+    assemble -- "docs missing" --> wait["⏸ wait_for_documents<br/>interrupt() + Postgres"]
+    wait -- "resume days later" --> classify
+    assemble -- "complete" --> interpret["interpret<br/>(LLM: condition / exclusion)"]
+    interpret -- "Send x 5 (parallel)" --> checks["policy checks"]
+    checks --> calculate["calculate payout<br/>(plain Python)"]
+    calculate --> report --> review["⏸ human_review<br/>interrupt()"] --> finalize --> END((end))
+```
+
+1. **Classify** each upload (free title match first, Gemini only as fallback).
+2. **Extract** fields from every document **in parallel** (`Send`), with Gemini **structured output** into Pydantic schemas.
+3. **Assemble** one claim, run cross-document checks (patient name, bill totals), and work out which documents are required.
+4. If something is missing, **`interrupt()`**: the state is checkpointed to **Postgres (Neon)** and the process can exit. Days later, `Command(resume=...)` with the new upload continues the same thread, and the graph **loops** back to classification.
+5. **Interpret** the diagnosis and procedure against the policy wording (e.g. *phacoemulsification* → cataract → 24-month waiting period).
+6. Run **five policy checks in parallel** (`Send`); a reducer merges their findings.
+7. **Calculate** the payout with deterministic rules. **The LLM never does arithmetic.**
+8. **Pause for human review** (`interrupt()`), then finalise.
+
+### Why LangGraph instead of a LangChain chain
+
+| Need | Chain | LangGraph (used here) |
+|---|---|---|
+| Wait days for a missing document, survive restarts | not supported | `interrupt()` + `PostgresSaver` checkpointing |
+| Go back and re-process when new documents arrive | chains are acyclic | `wait_for_documents → classify` cycle |
+| Extract 6 documents / run 5 checks concurrently and merge | limited | `Send` fan-out + state reducers |
+| Human approval before finalising | custom glue | `interrupt()` / `Command(resume=)` |
+| Explicit, testable routing | prompt-driven | conditional edges in code |
+
+## Guardrails against LLM errors
+
+- **Grounding check.** Every date and rupee amount Gemini extracts must literally appear in the document text. If one doesn't, the document is re-extracted once; if it still doesn't match, the reviewer sees *"please verify ..."* instead of the agent silently trusting it. (This came from a real eval failure where a policy start date was misread.)
+- **Closed label sets.** Medical interpretation must choose from the policy's own lists of conditions and exclusions; any other answer is discarded.
+- **Deterministic money.** Payouts are computed in Python with `Decimal`, checked against an independently written answer key.
+- **Cross-document consistency.** Name mismatches and bill totals that don't add up become reviewer warnings.
+- **Resilience.** Rate limiter shared across parallel branches, timeouts, and a fallback model.
+
+## Evaluation
+
+20 synthetic claims across 9 scenarios (clean, missing documents, room-rent cap, waiting periods, an accident inside the 30-day window, exclusions, co-pay/consumables, mixed). Each case has an answer key computed by a **separate** reference implementation.
+
+<!-- EVAL_RESULTS -->
+_Results being finalised._
+<!-- /EVAL_RESULTS -->
+
+Re-run: `uv run python scripts/evaluate.py --extractor llm` (or `--extractor rules` for the regex baseline).
+
+## Tech stack
+
+LangGraph · Gemini (via `langchain-google-genai`, structured output) · Postgres on Neon (LangGraph checkpointer) · FastAPI · Streamlit · Docker · Render · Streamlit Community Cloud · pytest
+
+## Run it locally
+
+```bash
+# prerequisites: uv (https://docs.astral.sh/uv/), a Neon (or any Postgres) URL, a Gemini API key
+cp .env.example .env            # fill in GOOGLE_API_KEY and DATABASE_URL
+uv sync
+
+uv run pytest                   # 30 tests, offline (rule-based extractor, in-memory checkpointer)
+
+# the multi-day pause/resume demo: three separate processes, state lives in Postgres
+uv run python scripts/run_case.py start   C20      # pauses: id_proof missing
+uv run python scripts/run_case.py upload  C20      # resumes, computes the payout
+uv run python scripts/run_case.py approve C20
+
+# API + UI
+uv run uvicorn claimsense.api:app --reload         # http://127.0.0.1:8000/docs
+uv run streamlit run ui/app.py
+```
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/claims` | upload PDFs, start a claim |
+| `GET` | `/claims/{id}` | status, findings, assessment |
+| `POST` | `/claims/{id}/documents` | upload missing documents → resumes the graph |
+| `POST` | `/claims/{id}/review` | `{"decision": "approve" \| "reject", "note": ""}` |
+| `GET` | `/samples` · `POST /samples/{case}/start` | run a bundled synthetic case |
+
+If `CLAIMSENSE_API_KEY` is set, calls must send it as `X-API-Key`.
+
+## Project layout
+
+```
+src/claimsense/
+  state.py          graph state + reducers
+  graph.py          the LangGraph: nodes, edges, interrupts, Send fan-outs
+  rules.py          required documents, policy checks, payout maths (no LLM)
+  extractors.py     extractor interface + regex baseline
+  llm_extractor.py  Gemini structured-output extractor + grounding check
+  service.py        start / upload / review / status; Postgres checkpointer
+  api.py            FastAPI
+ui/app.py           Streamlit front end
+scripts/            data generator, CLI demo, eval runner
+data/               synthetic policies + 20 claim cases with answer keys
+tests/              graph, API and grounding tests
+```
+
+## Limitations and next steps
+
+- Text-based PDFs only; scanned bills would need OCR or a vision model.
+- Two synthetic policies; real policy wordings vary widely (next: RAG over many policies).
+- Pre-existing-disease detection from medical history is not modelled yet.
+- Synchronous requests (~20-30 s per claim with the LLM); a production version would queue work and stream progress.
+
+## Data and disclaimer
+
+Every insurer, hospital, person, policy and amount in this repository is **fictional** and generated by `scripts/generate_data.py`; each PDF is watermarked *SYNTHETIC - FOR DEMO ONLY*. ClaimSense is a portfolio project, not insurance or medical advice.
