@@ -44,7 +44,8 @@ def run_case(graph, case_id: str) -> dict:
         a = s["assessment"] or {}
         got |= {"decision": a.get("decision"), "flags": a.get("flags"), "payable": a.get("payable_amount"),
                 "warnings": (s["claim"] or {}).get("warnings", []),
-                "medical_reasoning": (s["claim"] or {}).get("reasoning")}
+                "medical_reasoning": (s["claim"] or {}).get("reasoning"),
+                "claim": {k: v for k, v in (s["claim"] or {}).items() if k != "bill"}}
         error = None
     except Exception as e:  # noqa: BLE001 - a failed case is a data point, not a crash
         error = f"{type(e).__name__}: {str(e)[:300]}"

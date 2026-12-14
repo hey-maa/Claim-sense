@@ -177,6 +177,10 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
 def consistency_warnings(ext: dict[str, dict]) -> list[str]:
     """Cheap cross-document checks that catch real-world claim problems."""
     warnings = []
+    for doc, fields in ext.items():
+        if fields.get("_ungrounded"):
+            warnings.append(f"Please verify {doc.replace('_', ' ')}: could not confirm "
+                            f"{', '.join(fields['_ungrounded'])} against the document text.")
     names = {
         doc: (fields.get("patient_name") or fields.get("insured_name") or fields.get("name") or "").strip().lower()
         for doc, fields in ext.items()

@@ -12,6 +12,7 @@ Design choices:
 from __future__ import annotations
 
 import os
+import re
 from datetime import date
 from functools import cache
 from typing import Any, Literal
@@ -141,6 +142,31 @@ herniorrhaphy treats hernia. A condition only counts if it is the reason for thi
 coincidental mention. Answer with items copied exactly from the lists, or null."""
 
 
+def ungrounded_fields(fields: dict[str, Any], text: str, prefix: str = "") -> list[str]:
+    """Names of date/amount fields whose value does not literally appear in the source text.
+
+    LLM extraction is not deterministic and can misread a date or a number. Every
+    date and rupee amount we act on must be visible in the document, so we check.
+    """
+    digits_only = re.sub(r"(?<=\d),(?=\d)", "", text)  # "1,20,500" -> "120500"
+    bad = []
+    for key, value in fields.items():
+        name = f"{prefix}{key}"
+        if isinstance(value, dict):
+            bad += ungrounded_fields(value, text, prefix=f"{name}.")
+        elif isinstance(value, str) and ISO_DATE.fullmatch(value):
+            y, m, d = value.split("-")
+            if f"{d}-{m}-{y}" not in text:
+                bad.append(name)
+        elif isinstance(value, int) and not isinstance(value, bool) and value >= 100:
+            if not re.search(rf"(?<!\d){value}(?!\d)", digits_only):
+                bad.append(name)
+    return bad
+
+
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
 @cache
 def _policy_text(plan: str) -> str:
     from claimsense.service import pdf_text
@@ -150,7 +176,7 @@ def _policy_text(plan: str) -> str:
 
 @cache
 def _rate_limiter() -> InMemoryRateLimiter:
-    rps = float(os.getenv("CLAIMSENSE_LLM_RPS", "0.5"))  # 30 requests/minute by default
+    rps = float(os.getenv("CLAIMSENSE_LLM_RPS", "0.25"))  # 15 requests/minute: free-tier limit
     return InMemoryRateLimiter(requests_per_second=rps, check_every_n_seconds=0.1, max_bucket_size=2)
 
 
@@ -183,8 +209,18 @@ class GeminiExtractor:
         return None if result.doc_type == "unknown" else result.doc_type
 
     def extract(self, doc_type: str, text: str) -> dict[str, Any]:
-        result = self._structured(SCHEMAS[doc_type]).invoke(EXTRACT_PROMPT.format(doc_type=doc_type, text=clean(text)))
-        return result.model_dump(mode="json")  # dates -> "YYYY-MM-DD" strings, safe to checkpoint
+        text = clean(text)
+        prompt = EXTRACT_PROMPT.format(doc_type=doc_type, text=text)
+        fields: dict[str, Any] = {}
+        for _attempt in range(2):  # one re-extraction if grounding fails
+            result = self._structured(SCHEMAS[doc_type]).invoke(prompt)
+            fields = result.model_dump(mode="json")  # dates -> "YYYY-MM-DD" strings, safe to checkpoint
+            bad = ungrounded_fields(fields, text)
+            if not bad:
+                return fields
+        # Still not grounded: keep the values but tell the reviewer which ones to verify.
+        fields["_ungrounded"] = bad
+        return fields
 
     def interpret_medical(self, claim: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any]:
         result: MedicalInterpretation = self._structured(MedicalInterpretation).invoke(INTERPRET_PROMPT.format(
