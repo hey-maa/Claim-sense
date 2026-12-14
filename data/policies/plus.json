@@ -1,0 +1,25 @@
+{
+  "plan": "plus",
+  "plan_code": "NGI-SURAKSHA-PLUS",
+  "plan_name": "Suraksha Plus",
+  "sum_insured": 1000000,
+  "room_rent_cap_per_day": null,
+  "copay_percent": 0,
+  "consumables_payable": true,
+  "initial_waiting_days": 30,
+  "specific_waiting_months": 24,
+  "specific_waiting_conditions": [
+    "cataract",
+    "hernia",
+    "knee replacement",
+    "kidney stones",
+    "sinusitis"
+  ],
+  "ped_waiting_months": 36,
+  "exclusions": [
+    "cosmetic or aesthetic surgery",
+    "dental treatment",
+    "infertility treatment",
+    "self-inflicted injury"
+  ]
+}

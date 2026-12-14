@@ -1,0 +1,39 @@
+{
+  "case_id": "C02",
+  "scenario": "clean",
+  "plan": "plus",
+  "policy_number": "NGI/PLU/2022/001002",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [],
+    "decision": "payable",
+    "total_claimed": 98500,
+    "admissible_amount": 98500,
+    "copay_amount": 0,
+    "payable_amount": 98500,
+    "breakdown": {
+      "room_rent": 21000,
+      "associated_charges": 62500,
+      "pharmacy": 11000,
+      "implants": 0,
+      "consumables": 4000
+    }
+  }
+}

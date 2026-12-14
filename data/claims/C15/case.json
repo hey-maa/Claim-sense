@@ -1,0 +1,39 @@
+{
+  "case_id": "C15",
+  "scenario": "accident_in_waiting",
+  "plan": "plus",
+  "policy_number": "NGI/PLU/2026/001015",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [],
+    "decision": "payable",
+    "total_claimed": 39500,
+    "admissible_amount": 39500,
+    "copay_amount": 0,
+    "payable_amount": 39500,
+    "breakdown": {
+      "room_rent": 10000,
+      "associated_charges": 24000,
+      "pharmacy": 4000,
+      "implants": 0,
+      "consumables": 1500
+    }
+  }
+}

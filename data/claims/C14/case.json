@@ -1,0 +1,35 @@
+{
+  "case_id": "C14",
+  "scenario": "waiting_period",
+  "plan": "basic",
+  "policy_number": "NGI/BAS/2025/001014",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [
+      "specific_waiting_period"
+    ],
+    "decision": "likely_rejected",
+    "total_claimed": 92000,
+    "admissible_amount": 0,
+    "copay_amount": 0,
+    "payable_amount": 0,
+    "breakdown": {}
+  }
+}

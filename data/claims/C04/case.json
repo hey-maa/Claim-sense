@@ -1,0 +1,41 @@
+{
+  "case_id": "C04",
+  "scenario": "clean_copay",
+  "plan": "basic",
+  "policy_number": "NGI/BAS/2024/001004",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [
+      "copay_applied"
+    ],
+    "decision": "payable",
+    "total_claimed": 83500,
+    "admissible_amount": 83500,
+    "copay_amount": 8350,
+    "payable_amount": 75150,
+    "breakdown": {
+      "room_rent": 8000,
+      "associated_charges": 51500,
+      "pharmacy": 6000,
+      "implants": 18000,
+      "consumables": 0
+    }
+  }
+}

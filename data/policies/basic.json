@@ -1,0 +1,25 @@
+{
+  "plan": "basic",
+  "plan_code": "NGI-SURAKSHA-BASIC",
+  "plan_name": "Suraksha Basic",
+  "sum_insured": 500000,
+  "room_rent_cap_per_day": 5000,
+  "copay_percent": 10,
+  "consumables_payable": false,
+  "initial_waiting_days": 30,
+  "specific_waiting_months": 24,
+  "specific_waiting_conditions": [
+    "cataract",
+    "hernia",
+    "knee replacement",
+    "kidney stones",
+    "sinusitis"
+  ],
+  "ped_waiting_months": 48,
+  "exclusions": [
+    "cosmetic or aesthetic surgery",
+    "dental treatment",
+    "infertility treatment",
+    "self-inflicted injury"
+  ]
+}

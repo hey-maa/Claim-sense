@@ -1,0 +1,45 @@
+{
+  "case_id": "C06",
+  "scenario": "missing_docs",
+  "plan": "basic",
+  "policy_number": "NGI/BAS/2022/001006",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [
+    "hospital_bill",
+    "id_proof"
+  ],
+  "expected": {
+    "missing_documents": [
+      "hospital_bill",
+      "id_proof"
+    ],
+    "flags": [
+      "copay_applied"
+    ],
+    "decision": "payable",
+    "total_claimed": 32500,
+    "admissible_amount": 32500,
+    "copay_amount": 3250,
+    "payable_amount": 29250,
+    "breakdown": {
+      "room_rent": 13500,
+      "associated_charges": 12000,
+      "pharmacy": 7000,
+      "implants": 0,
+      "consumables": 0
+    }
+  }
+}

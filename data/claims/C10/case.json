@@ -1,0 +1,42 @@
+{
+  "case_id": "C10",
+  "scenario": "room_rent",
+  "plan": "basic",
+  "policy_number": "NGI/BAS/2021/001010",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [
+      "copay_applied",
+      "room_rent_exceeded"
+    ],
+    "decision": "payable",
+    "total_claimed": 206000,
+    "admissible_amount": 158333,
+    "copay_amount": 15833,
+    "payable_amount": 142500,
+    "breakdown": {
+      "room_rent": 20000,
+      "associated_charges": 75333,
+      "pharmacy": 18000,
+      "implants": 45000,
+      "consumables": 0
+    }
+  }
+}

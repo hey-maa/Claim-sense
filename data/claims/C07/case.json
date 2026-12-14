@@ -1,0 +1,42 @@
+{
+  "case_id": "C07",
+  "scenario": "missing_docs",
+  "plan": "plus",
+  "policy_number": "NGI/PLU/2020/001007",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "investigation_report"
+  ],
+  "late_documents": [
+    "pharmacy_bill"
+  ],
+  "expected": {
+    "missing_documents": [
+      "pharmacy_bill"
+    ],
+    "flags": [],
+    "decision": "payable",
+    "total_claimed": 58000,
+    "admissible_amount": 58000,
+    "copay_amount": 0,
+    "payable_amount": 58000,
+    "breakdown": {
+      "room_rent": 26000,
+      "associated_charges": 17500,
+      "pharmacy": 12500,
+      "implants": 0,
+      "consumables": 2000
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "C13",
+  "scenario": "waiting_period",
+  "plan": "plus",
+  "policy_number": "NGI/PLU/2025/001013",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [
+      "specific_waiting_period"
+    ],
+    "decision": "likely_rejected",
+    "total_claimed": 59000,
+    "admissible_amount": 0,
+    "copay_amount": 0,
+    "payable_amount": 0,
+    "breakdown": {}
+  }
+}

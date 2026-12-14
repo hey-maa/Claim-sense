@@ -1,0 +1,35 @@
+{
+  "case_id": "C16",
+  "scenario": "exclusion",
+  "plan": "basic",
+  "policy_number": "NGI/BAS/2022/001016",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [],
+  "expected": {
+    "missing_documents": [],
+    "flags": [
+      "excluded_treatment"
+    ],
+    "decision": "likely_rejected",
+    "total_claimed": 109500,
+    "admissible_amount": 0,
+    "copay_amount": 0,
+    "payable_amount": 0,
+    "breakdown": {}
+  }
+}

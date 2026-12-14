@@ -1,0 +1,46 @@
+{
+  "case_id": "C20",
+  "scenario": "mixed",
+  "plan": "basic",
+  "policy_number": "NGI/BAS/2022/001020",
+  "required_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "id_proof",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "initial_documents": [
+    "claim_form",
+    "discharge_summary",
+    "hospital_bill",
+    "pharmacy_bill",
+    "investigation_report"
+  ],
+  "late_documents": [
+    "id_proof"
+  ],
+  "expected": {
+    "missing_documents": [
+      "id_proof"
+    ],
+    "flags": [
+      "consumables_not_payable",
+      "copay_applied",
+      "room_rent_exceeded"
+    ],
+    "decision": "payable",
+    "total_claimed": 133500,
+    "admissible_amount": 84188,
+    "copay_amount": 8419,
+    "payable_amount": 75769,
+    "breakdown": {
+      "room_rent": 15000,
+      "associated_charges": 57188,
+      "pharmacy": 12000,
+      "implants": 0,
+      "consumables": 0
+    }
+  }
+}
