@@ -1,0 +1,793 @@
+{
+  "extractor": "rules",
+  "model": null,
+  "n_cases": 20,
+  "summary": {
+    "missing_docs": 1.0,
+    "decision": 1.0,
+    "flags": 1.0,
+    "payable": 1.0,
+    "all_correct": 1.0,
+    "avg_seconds": 0.0
+  },
+  "results": [
+    {
+      "case_id": "C01",
+      "seconds": 0.1,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 58000,
+        "copay_amount": 0,
+        "payable_amount": 58000,
+        "breakdown": {
+          "room_rent": 24000,
+          "associated_charges": 22000,
+          "pharmacy": 9500,
+          "implants": 0,
+          "consumables": 2500
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 58000,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C02",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 98500,
+        "admissible_amount": 98500,
+        "copay_amount": 0,
+        "payable_amount": 98500,
+        "breakdown": {
+          "room_rent": 21000,
+          "associated_charges": 62500,
+          "pharmacy": 11000,
+          "implants": 0,
+          "consumables": 4000
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 98500,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C03",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 66000,
+        "admissible_amount": 66000,
+        "copay_amount": 0,
+        "payable_amount": 66000,
+        "breakdown": {
+          "room_rent": 27500,
+          "associated_charges": 21500,
+          "pharmacy": 14000,
+          "implants": 0,
+          "consumables": 3000
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 66000,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C04",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 83500,
+        "admissible_amount": 83500,
+        "copay_amount": 8350,
+        "payable_amount": 75150,
+        "breakdown": {
+          "room_rent": 8000,
+          "associated_charges": 51500,
+          "pharmacy": 6000,
+          "implants": 18000,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 75150,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C05",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "discharge_summary"
+        ],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 24500,
+        "admissible_amount": 24500,
+        "copay_amount": 0,
+        "payable_amount": 24500,
+        "breakdown": {
+          "room_rent": 10000,
+          "associated_charges": 8500,
+          "pharmacy": 4500,
+          "implants": 0,
+          "consumables": 1500
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "discharge_summary"
+        ],
+        "decision": "payable",
+        "flags": [],
+        "payable": 24500,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C06",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "hospital_bill",
+          "id_proof"
+        ],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 32500,
+        "admissible_amount": 32500,
+        "copay_amount": 3250,
+        "payable_amount": 29250,
+        "breakdown": {
+          "room_rent": 13500,
+          "associated_charges": 12000,
+          "pharmacy": 7000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "hospital_bill",
+          "id_proof"
+        ],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 29250,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C07",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "pharmacy_bill"
+        ],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 58000,
+        "copay_amount": 0,
+        "payable_amount": 58000,
+        "breakdown": {
+          "room_rent": 26000,
+          "associated_charges": 17500,
+          "pharmacy": 12500,
+          "implants": 0,
+          "consumables": 2000
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "pharmacy_bill"
+        ],
+        "decision": "payable",
+        "flags": [],
+        "payable": 58000,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C08",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "investigation_report"
+        ],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 36000,
+        "admissible_amount": 36000,
+        "copay_amount": 3600,
+        "payable_amount": 32400,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 13000,
+          "pharmacy": 8000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "investigation_report"
+        ],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 32400,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C09",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 120500,
+        "admissible_amount": 65250,
+        "copay_amount": 6525,
+        "payable_amount": 58725,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 40250,
+          "pharmacy": 10000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 58725,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C10",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 206000,
+        "admissible_amount": 158333,
+        "copay_amount": 15833,
+        "payable_amount": 142500,
+        "breakdown": {
+          "room_rent": 20000,
+          "associated_charges": 75333,
+          "pharmacy": 18000,
+          "implants": 45000,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 142500,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C11",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 46000,
+        "admissible_amount": 35667,
+        "copay_amount": 3567,
+        "payable_amount": 32100,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 11667,
+          "pharmacy": 9000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 32100,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C12",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "initial_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 30000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "initial_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C13",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 59000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C14",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 92000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C15",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 39500,
+        "admissible_amount": 39500,
+        "copay_amount": 0,
+        "payable_amount": 39500,
+        "breakdown": {
+          "room_rent": 10000,
+          "associated_charges": 24000,
+          "pharmacy": 4000,
+          "implants": 0,
+          "consumables": 1500
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 39500,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C16",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "excluded_treatment"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 109500,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "excluded_treatment"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C17",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "excluded_treatment"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 62000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "excluded_treatment"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C18",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 50000,
+        "copay_amount": 5000,
+        "payable_amount": 45000,
+        "breakdown": {
+          "room_rent": 18000,
+          "associated_charges": 19000,
+          "pharmacy": 13000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied"
+        ],
+        "payable": 45000,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C19",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 99000,
+        "admissible_amount": 99000,
+        "copay_amount": 0,
+        "payable_amount": 99000,
+        "breakdown": {
+          "room_rent": 40000,
+          "associated_charges": 34000,
+          "pharmacy": 16000,
+          "implants": 0,
+          "consumables": 9000
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 99000,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    },
+    {
+      "case_id": "C20",
+      "seconds": 0.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "id_proof"
+        ],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 133500,
+        "admissible_amount": 84188,
+        "copay_amount": 8419,
+        "payable_amount": 75769,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 57188,
+          "pharmacy": 12000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "id_proof"
+        ],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 75769,
+        "warnings": [],
+        "medical_reasoning": "keyword match on diagnosis and procedure"
+      },
+      "error": null
+    }
+  ]
+}

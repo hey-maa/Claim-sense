@@ -15,4 +15,3 @@ __pycache__/
 # local artifacts
 *.sqlite
 *.db
-eval_results/

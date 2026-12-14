@@ -1,0 +1,1093 @@
+{
+  "extractor": "llm",
+  "model": "gemini-3.5-flash-lite",
+  "n_cases": 20,
+  "summary": {
+    "missing_docs": 1.0,
+    "decision": 1.0,
+    "flags": 1.0,
+    "payable": 1.0,
+    "all_correct": 1.0,
+    "avg_seconds": 29.6
+  },
+  "results": [
+    {
+      "case_id": "C01",
+      "seconds": 31.3,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 58000,
+        "copay_amount": 0,
+        "payable_amount": 58000,
+        "breakdown": {
+          "room_rent": 24000,
+          "associated_charges": 22000,
+          "pharmacy": 9500,
+          "implants": 0,
+          "consumables": 2500
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 58000,
+        "warnings": [],
+        "medical_reasoning": "Dengue fever with thrombocytopenia is an acute infectious disease managed conservatively and does not fall under any of the listed specific waiting periods or permanent exclusions in the policy.",
+        "claim": {
+          "policy_number": "NGI/PLU/2023/001001",
+          "plan": "plus",
+          "policy_start_date": "2023-04-01",
+          "admission_date": "2026-11-18",
+          "discharge_date": "2026-11-22",
+          "is_accident": false,
+          "insured_name": "Rohan Mehta",
+          "diagnosis": "Dengue fever with thrombocytopenia",
+          "procedure": "Conservative management, platelet monitoring",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Dengue fever with thrombocytopenia is an acute infectious disease managed conservatively and does not fall under any of the listed specific waiting periods or permanent exclusions in the policy."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C02",
+      "seconds": 30.1,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 98500,
+        "admissible_amount": 98500,
+        "copay_amount": 0,
+        "payable_amount": 98500,
+        "breakdown": {
+          "room_rent": 21000,
+          "associated_charges": 62500,
+          "pharmacy": 11000,
+          "implants": 0,
+          "consumables": 4000
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 98500,
+        "warnings": [],
+        "medical_reasoning": "Acute appendicitis and laparoscopic appendectomy are not among the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor do they fall under the permanent exclusions per clauses 3.2 and 4.",
+        "claim": {
+          "policy_number": "NGI/PLU/2022/001002",
+          "plan": "plus",
+          "policy_start_date": "2022-08-15",
+          "admission_date": "2026-11-22",
+          "discharge_date": "2026-11-25",
+          "is_accident": false,
+          "insured_name": "Priya Sharma",
+          "diagnosis": "Acute appendicitis",
+          "procedure": "Laparoscopic appendectomy",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute appendicitis and laparoscopic appendectomy are not among the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor do they fall under the permanent exclusions per clauses 3.2 and 4."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C03",
+      "seconds": 30.1,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 66000,
+        "admissible_amount": 66000,
+        "copay_amount": 0,
+        "payable_amount": 66000,
+        "breakdown": {
+          "room_rent": 27500,
+          "associated_charges": 21500,
+          "pharmacy": 14000,
+          "implants": 0,
+          "consumables": 3000
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 66000,
+        "warnings": [],
+        "medical_reasoning": "Community-acquired pneumonia treated with IV antibiotics and oxygen support is neither listed under the specific waiting period conditions nor falls under any permanent exclusions in the policy wording.",
+        "claim": {
+          "policy_number": "NGI/PLU/2021/001003",
+          "plan": "plus",
+          "policy_start_date": "2021-01-10",
+          "admission_date": "2026-11-10",
+          "discharge_date": "2026-11-15",
+          "is_accident": false,
+          "insured_name": "Gopal Krishnan",
+          "diagnosis": "Community-acquired pneumonia",
+          "procedure": "IV antibiotics and oxygen support",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Community-acquired pneumonia treated with IV antibiotics and oxygen support is neither listed under the specific waiting period conditions nor falls under any permanent exclusions in the policy wording."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C04",
+      "seconds": 28.3,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 83500,
+        "admissible_amount": 83500,
+        "copay_amount": 8350,
+        "payable_amount": 75150,
+        "breakdown": {
+          "room_rent": 8000,
+          "associated_charges": 51500,
+          "pharmacy": 6000,
+          "implants": 18000,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 75150,
+        "warnings": [],
+        "medical_reasoning": "The treatment is for a fracture of the right distal radius due to a fall, which is an accidental injury and not listed under the specific-waiting-period conditions or permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2024/001004",
+          "plan": "basic",
+          "policy_start_date": "2024-06-01",
+          "admission_date": "2026-11-25",
+          "discharge_date": "2026-11-27",
+          "is_accident": true,
+          "insured_name": "Deepak Joshi",
+          "diagnosis": "Fracture of right distal radius (fall at home)",
+          "procedure": "Open reduction and internal fixation with plate",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "The treatment is for a fracture of the right distal radius due to a fall, which is an accidental injury and not listed under the specific-waiting-period conditions or permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C05",
+      "seconds": 33.4,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "discharge_summary"
+        ],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 24500,
+        "admissible_amount": 24500,
+        "copay_amount": 0,
+        "payable_amount": 24500,
+        "breakdown": {
+          "room_rent": 10000,
+          "associated_charges": 8500,
+          "pharmacy": 4500,
+          "implants": 0,
+          "consumables": 1500
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "discharge_summary"
+        ],
+        "decision": "payable",
+        "flags": [],
+        "payable": 24500,
+        "warnings": [],
+        "medical_reasoning": "Acute gastroenteritis is an acute digestive tract infection treated with IV fluids, which does not match any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions (cosmetic or aesthetic surgery, dental treatment, infertility treatment, self-inflicted injury).",
+        "claim": {
+          "policy_number": "NGI/PLU/2023/001005",
+          "plan": "plus",
+          "policy_start_date": "2023-09-01",
+          "admission_date": "2026-11-28",
+          "discharge_date": "2026-11-30",
+          "is_accident": false,
+          "insured_name": "Kavya Nair",
+          "diagnosis": "Acute gastroenteritis with moderate dehydration",
+          "procedure": "IV fluids and supportive care",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute gastroenteritis is an acute digestive tract infection treated with IV fluids, which does not match any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions (cosmetic or aesthetic surgery, dental treatment, infertility treatment, self-inflicted injury)."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C06",
+      "seconds": 27.3,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "hospital_bill",
+          "id_proof"
+        ],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 32500,
+        "admissible_amount": 32500,
+        "copay_amount": 3250,
+        "payable_amount": 29250,
+        "breakdown": {
+          "room_rent": 13500,
+          "associated_charges": 12000,
+          "pharmacy": 7000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "hospital_bill",
+          "id_proof"
+        ],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 29250,
+        "warnings": [],
+        "medical_reasoning": "A urinary tract infection treated with IV antibiotics is an acute infection, which does not fall under any of the listed specific waiting period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor under the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001006",
+          "plan": "basic",
+          "policy_start_date": "2022-02-01",
+          "admission_date": "2026-11-20",
+          "discharge_date": "2026-11-23",
+          "is_accident": false,
+          "insured_name": "Vikram Singh",
+          "diagnosis": "Urinary tract infection with fever",
+          "procedure": "IV antibiotics",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "A urinary tract infection treated with IV antibiotics is an acute infection, which does not fall under any of the listed specific waiting period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor under the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C07",
+      "seconds": 31.5,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "pharmacy_bill"
+        ],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 58000,
+        "copay_amount": 0,
+        "payable_amount": 58000,
+        "breakdown": {
+          "room_rent": 26000,
+          "associated_charges": 17500,
+          "pharmacy": 12500,
+          "implants": 0,
+          "consumables": 2000
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "pharmacy_bill"
+        ],
+        "decision": "payable",
+        "flags": [],
+        "payable": 58000,
+        "warnings": [],
+        "medical_reasoning": "Acute viral hepatitis A treated with supportive management does not match any of the listed specific waiting period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2020/001007",
+          "plan": "plus",
+          "policy_start_date": "2020-07-01",
+          "admission_date": "2026-11-15",
+          "discharge_date": "2026-11-19",
+          "is_accident": false,
+          "insured_name": "Neha Gupta",
+          "diagnosis": "Acute viral hepatitis A",
+          "procedure": "Supportive management",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute viral hepatitis A treated with supportive management does not match any of the listed specific waiting period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C08",
+      "seconds": 26.3,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "investigation_report"
+        ],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 36000,
+        "admissible_amount": 36000,
+        "copay_amount": 3600,
+        "payable_amount": 32400,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 13000,
+          "pharmacy": 8000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "investigation_report"
+        ],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 32400,
+        "warnings": [],
+        "medical_reasoning": "Lower respiratory tract infection treated with IV antibiotics and nebulisation does not match any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2021/001008",
+          "plan": "basic",
+          "policy_start_date": "2021-05-20",
+          "admission_date": "2026-12-01",
+          "discharge_date": "2026-12-04",
+          "is_accident": false,
+          "insured_name": "Suresh Pillai",
+          "diagnosis": "Lower respiratory tract infection",
+          "procedure": "IV antibiotics and nebulisation",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Lower respiratory tract infection treated with IV antibiotics and nebulisation does not match any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C09",
+      "seconds": 28.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 120500,
+        "admissible_amount": 65250,
+        "copay_amount": 6525,
+        "payable_amount": 58725,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 40250,
+          "pharmacy": 10000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 58725,
+        "warnings": [],
+        "medical_reasoning": "Laparoscopic cholecystectomy is a treatment for symptomatic cholelithiasis (gallstones), which is not listed among the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001009",
+          "plan": "basic",
+          "policy_start_date": "2022-11-01",
+          "admission_date": "2026-11-12",
+          "discharge_date": "2026-11-15",
+          "is_accident": false,
+          "insured_name": "Ananya Das",
+          "diagnosis": "Symptomatic cholelithiasis (gallstones)",
+          "procedure": "Laparoscopic cholecystectomy",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Laparoscopic cholecystectomy is a treatment for symptomatic cholelithiasis (gallstones), which is not listed among the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C10",
+      "seconds": 32.9,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 206000,
+        "admissible_amount": 158333,
+        "copay_amount": 15833,
+        "payable_amount": 142500,
+        "breakdown": {
+          "room_rent": 20000,
+          "associated_charges": 75333,
+          "pharmacy": 18000,
+          "implants": 45000,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 142500,
+        "warnings": [],
+        "medical_reasoning": "Acute inferior wall myocardial infarction treated with coronary angioplasty does not correspond to any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2021/001010",
+          "plan": "basic",
+          "policy_start_date": "2021-03-15",
+          "admission_date": "2026-11-05",
+          "discharge_date": "2026-11-09",
+          "is_accident": false,
+          "insured_name": "Imran Shaikh",
+          "diagnosis": "Acute inferior wall myocardial infarction",
+          "procedure": "Coronary angioplasty with drug-eluting stent",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute inferior wall myocardial infarction treated with coronary angioplasty does not correspond to any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any of the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C11",
+      "seconds": 31.4,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 46000,
+        "admissible_amount": 35667,
+        "copay_amount": 3567,
+        "payable_amount": 32100,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 11667,
+          "pharmacy": 9000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 32100,
+        "warnings": [],
+        "medical_reasoning": "Acute pyelonephritis treated with IV antibiotics is a bacterial infection of the kidney, which does not match any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2023/001011",
+          "plan": "basic",
+          "policy_start_date": "2023-01-01",
+          "admission_date": "2026-11-26",
+          "discharge_date": "2026-11-29",
+          "is_accident": false,
+          "insured_name": "Meera Kulkarni",
+          "diagnosis": "Acute pyelonephritis",
+          "procedure": "IV antibiotics",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute pyelonephritis treated with IV antibiotics is a bacterial infection of the kidney, which does not match any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C12",
+      "seconds": 26.7,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "initial_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 30000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "initial_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "Enteric fever (typhoid) treated with IV antibiotics is an acute infectious illness, which does not match any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2026/001012",
+          "plan": "basic",
+          "policy_start_date": "2026-11-01",
+          "admission_date": "2026-11-21",
+          "discharge_date": "2026-11-24",
+          "is_accident": false,
+          "insured_name": "Rahul Verma",
+          "diagnosis": "Enteric fever (typhoid)",
+          "procedure": "IV antibiotics",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Enteric fever (typhoid) treated with IV antibiotics is an acute infectious illness, which does not match any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C13",
+      "seconds": 40.2,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 59000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "The treatment is phacoemulsification for a senile cataract, which directly matches the specific-waiting-period condition 'cataract' under clause 3.2. It does not fall under any of the listed permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2025/001013",
+          "plan": "plus",
+          "policy_start_date": "2025-10-01",
+          "admission_date": "2026-12-02",
+          "discharge_date": "2026-12-03",
+          "is_accident": false,
+          "insured_name": "Lakshmi Iyer",
+          "diagnosis": "Senile cataract, left eye",
+          "procedure": "Phacoemulsification with foldable IOL implantation (day care)",
+          "warnings": [],
+          "specific_condition": "cataract",
+          "exclusion": null,
+          "reasoning": "The treatment is phacoemulsification for a senile cataract, which directly matches the specific-waiting-period condition 'cataract' under clause 3.2. It does not fall under any of the listed permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C14",
+      "seconds": 21.7,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 92000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "Laparoscopic hernia repair is a treatment for a right inguinal hernia, which falls directly under the specific-waiting-period condition \"hernia\" as stated in clause 3.2. It does not fall under any of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2025/001014",
+          "plan": "basic",
+          "policy_start_date": "2025-06-10",
+          "admission_date": "2026-12-05",
+          "discharge_date": "2026-12-07",
+          "is_accident": false,
+          "insured_name": "Harish Menon",
+          "diagnosis": "Right inguinal hernia",
+          "procedure": "Laparoscopic hernia repair with mesh",
+          "warnings": [],
+          "specific_condition": "hernia",
+          "exclusion": null,
+          "reasoning": "Laparoscopic hernia repair is a treatment for a right inguinal hernia, which falls directly under the specific-waiting-period condition \"hernia\" as stated in clause 3.2. It does not fall under any of the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C15",
+      "seconds": 30.6,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 39500,
+        "admissible_amount": 39500,
+        "copay_amount": 0,
+        "payable_amount": 39500,
+        "breakdown": {
+          "room_rent": 10000,
+          "associated_charges": 24000,
+          "pharmacy": 4000,
+          "implants": 0,
+          "consumables": 1500
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 39500,
+        "warnings": [],
+        "medical_reasoning": "The treatment is for a head injury and scalp laceration caused by an accident, which is not listed under the specific waiting period conditions or permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2026/001015",
+          "plan": "plus",
+          "policy_start_date": "2026-11-15",
+          "admission_date": "2026-11-25",
+          "discharge_date": "2026-11-27",
+          "is_accident": true,
+          "insured_name": "Manpreet Kaur",
+          "diagnosis": "Head injury with scalp laceration following road traffic accident",
+          "procedure": "Wound suturing and CT-guided observation",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "The treatment is for a head injury and scalp laceration caused by an accident, which is not listed under the specific waiting period conditions or permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C16",
+      "seconds": 31.6,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "excluded_treatment"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 109500,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "excluded_treatment"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "The procedure is a cosmetic rhinoplasty performed for an aesthetic concern (dorsal nasal hump), which falls directly under the permanent exclusion for cosmetic or aesthetic surgery as outlined in Section 4.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001016",
+          "plan": "basic",
+          "policy_start_date": "2022-04-01",
+          "admission_date": "2026-11-19",
+          "discharge_date": "2026-11-20",
+          "is_accident": false,
+          "insured_name": "Pooja Bansal",
+          "diagnosis": "Dorsal nasal hump (aesthetic concern)",
+          "procedure": "Cosmetic rhinoplasty (aesthetic nose reshaping)",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": "cosmetic or aesthetic surgery",
+          "reasoning": "The procedure is a cosmetic rhinoplasty performed for an aesthetic concern (dorsal nasal hump), which falls directly under the permanent exclusion for cosmetic or aesthetic surgery as outlined in Section 4."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C17",
+      "seconds": 27.4,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "excluded_treatment"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 62000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "excluded_treatment"
+        ],
+        "payable": 0,
+        "warnings": [],
+        "medical_reasoning": "Dental implant placement is a form of dental treatment, which is explicitly excluded under section 4 of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2021/001017",
+          "plan": "plus",
+          "policy_start_date": "2021-08-01",
+          "admission_date": "2026-12-03",
+          "discharge_date": "2026-12-04",
+          "is_accident": false,
+          "insured_name": "Farhan Qureshi",
+          "diagnosis": "Missing lower right first molar",
+          "procedure": "Dental implant placement (day care)",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": "dental treatment",
+          "reasoning": "Dental implant placement is a form of dental treatment, which is explicitly excluded under section 4 of the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C18",
+      "seconds": 22.2,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 50000,
+        "copay_amount": 5000,
+        "payable_amount": 45000,
+        "breakdown": {
+          "room_rent": 18000,
+          "associated_charges": 19000,
+          "pharmacy": 13000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied"
+        ],
+        "payable": 45000,
+        "warnings": [],
+        "medical_reasoning": "Acute calculous cholecystitis managed conservatively with IV antibiotics and analgesics is not among the listed specific waiting period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor is it listed under permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001018",
+          "plan": "basic",
+          "policy_start_date": "2022-09-01",
+          "admission_date": "2026-11-08",
+          "discharge_date": "2026-11-12",
+          "is_accident": false,
+          "insured_name": "Sunita Rao",
+          "diagnosis": "Acute calculous cholecystitis, managed conservatively",
+          "procedure": "IV antibiotics and analgesics",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute calculous cholecystitis managed conservatively with IV antibiotics and analgesics is not among the listed specific waiting period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor is it listed under permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C19",
+      "seconds": 33.8,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 99000,
+        "admissible_amount": 99000,
+        "copay_amount": 0,
+        "payable_amount": 99000,
+        "breakdown": {
+          "room_rent": 40000,
+          "associated_charges": 34000,
+          "pharmacy": 16000,
+          "implants": 0,
+          "consumables": 9000
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 99000,
+        "warnings": [],
+        "medical_reasoning": "Cellulitis of the left leg with abscess treated via incision and drainage does not fall under any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2020/001019",
+          "plan": "plus",
+          "policy_start_date": "2020-12-01",
+          "admission_date": "2026-11-14",
+          "discharge_date": "2026-11-19",
+          "is_accident": false,
+          "insured_name": "Anil Kumar",
+          "diagnosis": "Cellulitis of left leg with abscess",
+          "procedure": "Incision and drainage under anaesthesia",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Cellulitis of the left leg with abscess treated via incision and drainage does not fall under any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions."
+        }
+      },
+      "error": null
+    },
+    {
+      "case_id": "C20",
+      "seconds": 26.3,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "id_proof"
+        ],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 133500,
+        "admissible_amount": 84188,
+        "copay_amount": 8419,
+        "payable_amount": 75769,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 57188,
+          "pharmacy": 12000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "id_proof"
+        ],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 75769,
+        "warnings": [],
+        "medical_reasoning": "Symptomatic uterine fibroids treated via a total laparoscopic hysterectomy do not fall under any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor under any of the listed permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001020",
+          "plan": "basic",
+          "policy_start_date": "2022-01-15",
+          "admission_date": "2026-11-30",
+          "discharge_date": "2026-12-03",
+          "is_accident": false,
+          "insured_name": "Sneha Patil",
+          "diagnosis": "Symptomatic uterine fibroids",
+          "procedure": "Total laparoscopic hysterectomy",
+          "warnings": [],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Symptomatic uterine fibroids treated via a total laparoscopic hysterectomy do not fall under any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor under any of the listed permanent exclusions."
+        }
+      },
+      "error": null
+    }
+  ]
+}

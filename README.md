@@ -66,7 +66,18 @@ flowchart LR
 20 synthetic claims across 9 scenarios (clean, missing documents, room-rent cap, waiting periods, an accident inside the 30-day window, exclusions, co-pay/consumables, mixed). Each case has an answer key computed by a **separate** reference implementation.
 
 <!-- EVAL_RESULTS -->
-_Results being finalised._
+| Metric (20 cases) | Regex baseline | Gemini, run 1 | Gemini, run 2 (+ grounding check) |
+|---|---|---|---|
+| Missing documents identified | 100% | 95% | **100%** |
+| Decision (payable / likely rejected) | 100% | 95% | **100%** |
+| Flags (each clause that applied) | 100% | 90% | **100%** |
+| Payout exact to the rupee | 100% | 95% | **100%** |
+| **All four correct** | 100% | 90% | **100%** |
+| Avg seconds per claim | <0.1 | 23 | 30 |
+
+Model: `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`). Per-case results: [`eval_results/`](eval_results/).
+
+**What the numbers mean.** The regex baseline is perfect only because it was written for these exact PDF layouts; it would break on a real hospital's bill. Gemini handles arbitrary layouts. In run 1 it misread a policy start date in one case (C16), which wrongly triggered the 30-day waiting period, and one case hit the free-tier rate limit (C19). The fixes were the grounding check above and a request rate matched to the quota. Run 2 scored 100% with no unresolved grounding failures. LLM extraction is not deterministic, so this is evidence the guardrails work on this set, not a guarantee; 20 synthetic cases is a small benchmark.
 <!-- /EVAL_RESULTS -->
 
 Re-run: `uv run python scripts/evaluate.py --extractor llm` (or `--extractor rules` for the regex baseline).
