@@ -83,7 +83,10 @@ def open_claim(claim: dict, sample: str | None = None) -> None:
 
 
 def as_files(uploaded) -> list:
-    return [("files", (f.name, f.getvalue(), "application/pdf")) for f in uploaded]
+    return [("files", (f.name, f.getvalue(), f.type or "application/octet-stream")) for f in uploaded]
+
+
+FILE_TYPES = ["pdf", "jpg", "jpeg", "png"]
 
 
 # ---------------------------------------------------------------------------
@@ -117,8 +120,9 @@ with st.sidebar:
             open_claim(api("POST", f"/samples/{pick}/start"), sample=pick)
         st.rerun()
 
-    st.subheader("Or upload your PDFs")
-    files = st.file_uploader("Claim documents", type=["pdf"], accept_multiple_files=True,
+    st.subheader("Or upload your documents")
+    st.caption("PDFs, scans or photos (JPG, PNG), up to 5 MB each")
+    files = st.file_uploader("Claim documents", type=FILE_TYPES, accept_multiple_files=True,
                              label_visibility="collapsed")
     if st.button("Start claim", disabled=not files, use_container_width=True):
         with st.spinner("Reading documents and checking the policy..."):
@@ -149,7 +153,7 @@ if not claim:
         "👈 Pick a sample case to see it work."
     )
     st.caption(
-        "Demo only: it knows two fictional policies and reads text PDFs, not scans. "
+        "Demo only: it knows two fictional policies, so it can't assess a real claim. "
         "Please don't upload real medical documents."
     )
     with st.expander("How it works (LangGraph)", expanded=True):
@@ -188,7 +192,7 @@ if claim["status"] == "awaiting_documents":
         st.markdown(f"- **{d.replace('_', ' ')}**")
     st.info("The agent is paused and its state is saved. Upload the missing documents now, "
             "or come back later with this page's link.")
-    more = st.file_uploader("Upload missing documents", type=["pdf"], accept_multiple_files=True)
+    more = st.file_uploader("Upload missing documents", type=FILE_TYPES, accept_multiple_files=True)
     cols = st.columns(2)
     if cols[0].button("Upload and continue", type="primary", disabled=not more):
         with st.spinner("Resuming the claim..."):

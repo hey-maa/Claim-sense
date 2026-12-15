@@ -20,7 +20,7 @@ from typing import Any
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send, interrupt
 
-from claimsense.extractors import Extractor, get_extractor
+from claimsense.extractors import ILLEGIBLE, Extractor, get_extractor
 from claimsense.report import render_report
 from claimsense.rules import (
     CHECK_FUNCS,
@@ -38,17 +38,21 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
 
     # -- 1. classify the new uploads ------------------------------------------
     def classify(state: ClaimState) -> dict:
-        documents, unrecognised = {}, []
+        documents, unrecognised, scanned = {}, [], []
         for up in state.get("pending_uploads") or []:
             doc_type = ex.classify(up["filename"], up["text"])
             if doc_type:
-                documents[doc_type] = up["text"]
+                # Two photos of one bill arrive as two files: join them, don't overwrite page 1.
+                documents[doc_type] = "\n\n".join(filter(None, [documents.get(doc_type), up["text"]]))
+                if up.get("scanned") and doc_type not in scanned:
+                    scanned.append(doc_type)
             else:
                 unrecognised.append(up["filename"])
         return {
             "documents": documents,
             "new_documents": sorted(documents),
             "unrecognised": unrecognised,
+            "scanned_documents": scanned,
             "pending_uploads": [],
             "status": "processing",
         }
@@ -82,7 +86,7 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
             "diagnosis": ds.get("diagnosis") or cf.get("diagnosis"),
             "procedure": ds.get("procedure"),
             "bill": bill,
-            "warnings": consistency_warnings(ext),
+            "warnings": consistency_warnings(ext) + scan_warnings(state),
         }
         missing = missing_documents(set(state.get("documents") or {}), bill)
         return {
@@ -172,6 +176,19 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
     g.add_edge("human_review", "finalize")
     g.add_edge("finalize", END)
     return g.compile(checkpointer=checkpointer)
+
+
+def scan_warnings(state: ClaimState) -> list[str]:
+    """Scanned text was written by the LLM too, so the grounding check alone can't vouch for it."""
+    scanned = sorted(set(state.get("scanned_documents") or []))
+    if not scanned:
+        return []
+    names = ", ".join(d.replace("_", " ") for d in scanned)
+    out = [f"Read from a scan or photo: {names}. Please check dates and amounts against the originals."]
+    unclear = [d.replace("_", " ") for d in scanned if ILLEGIBLE in state["documents"].get(d, "")]
+    if unclear:
+        out.append(f"Parts of these documents could not be read: {', '.join(unclear)}.")
+    return out
 
 
 def consistency_warnings(ext: dict[str, dict]) -> list[str]:

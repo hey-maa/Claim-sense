@@ -14,8 +14,19 @@ from datetime import datetime
 from typing import Any, Protocol
 
 
+ILLEGIBLE = "[illegible]"  # what transcribe() writes where a scan can't be read
+
+
+class ScansNotSupported(Exception):
+    pass
+
+
 class Extractor(Protocol):
     name: str
+
+    def transcribe(self, data: bytes, mime_type: str) -> str:
+        """Text of a scanned PDF or photo."""
+        ...
 
     def classify(self, filename: str, text: str) -> str | None: ...
 
@@ -113,6 +124,9 @@ EXCLUSION_KEYWORDS = {
 
 class RuleBasedExtractor:
     name = "rules"
+
+    def transcribe(self, data: bytes, mime_type: str) -> str:
+        raise ScansNotSupported("reading scans and photos needs the Gemini extractor")
 
     def classify(self, filename: str, text: str) -> str | None:
         head = clean(text)[:400].lower()

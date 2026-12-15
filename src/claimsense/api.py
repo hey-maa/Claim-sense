@@ -48,12 +48,13 @@ class ReviewIn(BaseModel):
 def create_app(checkpointer=None, extractor: Extractor | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        app.state.extractor = ex = extractor or get_extractor()
         if checkpointer is not None:  # tests inject an in-memory saver
-            app.state.graph = build_graph(checkpointer, extractor)
+            app.state.graph = build_graph(checkpointer, ex)
             yield
             return
         with service.postgres_pool_checkpointer() as saver:
-            app.state.graph = build_graph(saver, extractor or get_extractor())
+            app.state.graph = build_graph(saver, ex)
             yield
 
     app = FastAPI(
@@ -73,20 +74,25 @@ def create_app(checkpointer=None, extractor: Extractor | None = None) -> FastAPI
         except service.ClaimError as e:
             raise HTTPException(404 if "not found" in str(e) else 409, str(e)) from None
 
-    async def read_uploads(files: list[UploadFile]) -> list[service.Upload]:
+    async def read_uploads(request: Request, files: list[UploadFile]) -> list[service.Upload]:
         if not files:
-            raise HTTPException(400, "upload at least one PDF")
+            raise HTTPException(400, "upload at least one file")
         if len(files) > MAX_FILES:
             raise HTTPException(400, f"at most {MAX_FILES} files per request")
-        uploads = []
+        contents = []
         for f in files:
             data = await f.read()
             if len(data) > MAX_FILE_BYTES:
                 raise HTTPException(413, f"{f.filename} is larger than 5 MB")
-            if not data.startswith(b"%PDF"):
-                raise HTTPException(415, f"{f.filename} is not a PDF")
-            uploads.append(service.Upload(filename=f.filename or "upload.pdf", text=service.pdf_text(data)))
-        return uploads
+            contents.append((f.filename or "upload", data))
+        try:  # in a thread: transcribing scans takes seconds and must not block the server
+            return await run_in_threadpool(service.read_uploads, contents, request.app.state.extractor)
+        except service.UnsupportedFile as e:
+            raise HTTPException(415, str(e)) from None
+        except service.UnreadableDocument as e:
+            raise HTTPException(422, str(e)) from None
+        except service.ReaderUnavailable as e:
+            raise HTTPException(503, str(e)) from None
 
     @app.get("/", include_in_schema=False)
     def root():
@@ -100,7 +106,7 @@ def create_app(checkpointer=None, extractor: Extractor | None = None) -> FastAPI
 
     @app.post("/claims", dependencies=protected)
     async def create_claim(request: Request, files: list[UploadFile] = File(...)):
-        uploads = await read_uploads(files)
+        uploads = await read_uploads(request, files)
         claim_id = uuid.uuid4().hex[:10]
         return await run_in_threadpool(call, service.start, graph(request), claim_id, uploads)
 
@@ -110,7 +116,9 @@ def create_app(checkpointer=None, extractor: Extractor | None = None) -> FastAPI
 
     @app.post("/claims/{claim_id}/documents", dependencies=protected)
     async def add_documents(request: Request, claim_id: str, files: list[UploadFile] = File(...)):
-        uploads = await read_uploads(files)
+        # Check first, so scans for a claim that can't accept them don't use up LLM quota.
+        await run_in_threadpool(call, service.require_awaiting_documents, graph(request), claim_id)
+        uploads = await read_uploads(request, files)
         return await run_in_threadpool(call, service.add_documents, graph(request), claim_id, uploads)
 
     @app.post("/claims/{claim_id}/review", dependencies=protected)

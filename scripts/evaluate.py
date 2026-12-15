@@ -3,6 +3,7 @@
   uv run python scripts/evaluate.py --extractor llm      # Gemini
   uv run python scripts/evaluate.py --extractor rules    # regex baseline
   uv run python scripts/evaluate.py --extractor llm --cases C09 C13
+  uv run python scripts/evaluate.py --scanned --cases C09 C20   # documents degraded into scans/photos
 
 Runs each case end to end (start -> upload late docs if asked -> review pause)
 with an in-memory checkpointer, scores four things per case and writes
@@ -30,22 +31,30 @@ OUT = ROOT / "eval_results"
 METRICS = ["missing_docs", "decision", "flags", "payable"]
 
 
-def run_case(graph, case_id: str) -> dict:
+def load(files: list[Path], extractor, scanned: bool) -> list:
+    if not scanned:
+        return [service.upload_from_path(f) for f in files]
+    from make_scans import scan_file
+
+    return service.read_uploads([scan_file(f) for f in files], extractor)
+
+
+def run_case(graph, case_id: str, extractor=None, scanned: bool = False) -> dict:
     folder = CLAIMS / case_id
     exp = json.loads((folder / "case.json").read_text())["expected"]
     t0 = time.time()
     got: dict = {}
     try:
-        s = service.start(graph, case_id, [service.upload_from_path(f) for f in sorted(folder.glob("*.pdf"))])
+        s = service.start(graph, case_id, load(sorted(folder.glob("*.pdf")), extractor, scanned))
         got["missing_documents"] = s["missing_documents"]
         if s["status"] == "awaiting_documents":
-            late = [service.upload_from_path(f) for f in sorted((folder / "late").glob("*.pdf"))]
+            late = load(sorted((folder / "late").glob("*.pdf")), extractor, scanned)
             s = service.add_documents(graph, case_id, late)
         a = s["assessment"] or {}
         got |= {"decision": a.get("decision"), "flags": a.get("flags"), "payable": a.get("payable_amount"),
                 "warnings": (s["claim"] or {}).get("warnings", []),
                 "medical_reasoning": (s["claim"] or {}).get("reasoning"),
-                "claim": {k: v for k, v in (s["claim"] or {}).items() if k != "bill"}}
+                "claim": s["claim"], "scanned_documents": s["scanned_documents"]}
         error = None
     except Exception as e:  # noqa: BLE001 - a failed case is a data point, not a crash
         error = f"{type(e).__name__}: {str(e)[:300]}"
@@ -63,6 +72,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--extractor", choices=["rules", "llm"], default="llm")
     p.add_argument("--cases", nargs="*")
+    p.add_argument("--scanned", action="store_true", help="turn each PDF into a degraded scan or photo first")
     args = p.parse_args()
 
     extractor = get_extractor(args.extractor)
@@ -71,7 +81,7 @@ def main() -> None:
 
     results = []
     for cid in cases:
-        r = run_case(graph, cid)
+        r = run_case(graph, cid, extractor, args.scanned)
         results.append(r)
         marks = " ".join(f"{m}={'Y' if r['scores'][m] else 'n'}" for m in METRICS)
         print(f"{cid}  {'PASS' if r['all_correct'] else 'FAIL'}  {marks}  {r['seconds']:5.1f}s"
@@ -83,13 +93,15 @@ def main() -> None:
     summary["avg_seconds"] = round(sum(r["seconds"] for r in results) / n, 1)
     model = getattr(extractor, "model", None)
 
+    # A partial run must not overwrite the full 20-case results.
+    name = args.extractor + ("_scanned" if args.scanned else "") + ("_subset" if args.cases else "")
     OUT.mkdir(exist_ok=True)
-    (OUT / f"{args.extractor}.json").write_text(json.dumps(
+    (OUT / f"{name}.json").write_text(json.dumps(
         {"extractor": args.extractor, "model": model, "n_cases": n, "summary": summary, "results": results},
         indent=2))
     table = "| Metric | Score |\n|---|---|\n" + "\n".join(
         f"| {k} | {v:.0%} |" if k != "avg_seconds" else f"| avg seconds / case | {v} |" for k, v in summary.items())
-    (OUT / f"{args.extractor}.md").write_text(f"Extractor: {args.extractor} {model or ''} ({n} cases)\n\n{table}\n")
+    (OUT / f"{name}.md").write_text(f"Extractor: {args.extractor} {model or ''} ({n} cases)\n\n{table}\n")
     print(f"\n{args.extractor} {model or ''} on {n} cases")
     print(table)
 

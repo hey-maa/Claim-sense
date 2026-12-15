@@ -9,7 +9,7 @@ would conflict; with `merge_dicts` / `operator.add` their outputs are combined.
 from __future__ import annotations
 
 import operator
-from typing import Annotated, Any, Literal, TypedDict
+from typing import Annotated, Any, Literal, NotRequired, TypedDict
 
 
 def merge_dicts(left: dict | None, right: dict | None) -> dict:
@@ -19,6 +19,7 @@ def merge_dicts(left: dict | None, right: dict | None) -> dict:
 class Upload(TypedDict):
     filename: str
     text: str
+    scanned: NotRequired[bool]  # text was transcribed from an image, so it may contain misreadings
 
 
 class Finding(TypedDict):
@@ -42,6 +43,8 @@ class ClaimState(TypedDict, total=False):
     # doc_type -> extracted fields; written by parallel extract branches
     extracted: Annotated[dict[str, dict[str, Any]], merge_dicts]
     unrecognised: Annotated[list[str], operator.add]
+    # doc types whose text came from a scan or photo
+    scanned_documents: Annotated[list[str], operator.add]
     # consolidated facts about the claim (plan, dates, diagnosis, bill)
     claim: dict[str, Any]
     missing_documents: list[str]
