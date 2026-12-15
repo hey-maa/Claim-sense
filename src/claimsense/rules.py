@@ -24,6 +24,7 @@ DOC_TYPES = [
     "pharmacy_bill",
     "investigation_report",
     "id_proof",
+    "policy_document",  # optional: only needed when the plan is not one of the built-in ones
 ]
 ALWAYS_REQUIRED = ["claim_form", "discharge_summary", "hospital_bill", "id_proof"]
 # Scaled down in proportion when the room is costlier than the cap.
@@ -43,10 +44,17 @@ def load_policy(plan: str) -> dict[str, Any]:
     return json.loads((POLICY_DIR / f"{plan}.json").read_text())
 
 
+def policy_for(claim: dict[str, Any]) -> dict[str, Any]:
+    """The uploaded, human-confirmed policy if there is one, else the built-in demo plan."""
+    return claim.get("policy") or load_policy(claim["plan"])
+
+
 def plan_from_code(plan_code: str | None) -> str | None:
     if not plan_code:
         return None
     code = plan_code.upper()
+    if "SURAKSHA" not in code:  # another insurer's "Plus" plan is not our demo plan
+        return None
     if "PLUS" in code:
         return "plus"
     if "BASIC" in code:
@@ -110,7 +118,8 @@ def check_specific_waiting(claim: dict, policy: dict) -> Finding:
                        reason="Treatment is not for a condition with a specific waiting period.")
     months = months_between(date.fromisoformat(claim["policy_start_date"]),
                             date.fromisoformat(claim["admission_date"]))
-    limit = policy["specific_waiting_months"]
+    # Uploaded policies can have a different period for each condition.
+    limit = policy.get("condition_months", {}).get(condition) or policy["specific_waiting_months"]
     if months >= limit:
         return Finding(check="specific_waiting_period", status="pass", clause=clause,
                        reason=f"{condition.title()} is covered: {months} months of cover (needs {limit}).")

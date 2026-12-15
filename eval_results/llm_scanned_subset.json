@@ -1,0 +1,768 @@
+{
+  "extractor": "llm",
+  "model": "gemini-3.5-flash-lite",
+  "n_cases": 9,
+  "summary": {
+    "missing_docs": 1.0,
+    "decision": 1.0,
+    "flags": 1.0,
+    "payable": 1.0,
+    "all_correct": 1.0,
+    "avg_seconds": 53.3
+  },
+  "results": [
+    {
+      "case_id": "C01",
+      "seconds": 56.2,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 58000,
+        "copay_amount": 0,
+        "payable_amount": 58000,
+        "breakdown": {
+          "room_rent": 24000,
+          "associated_charges": 22000,
+          "pharmacy": 9500,
+          "implants": 0,
+          "consumables": 2500
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 58000,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals.",
+          "Parts of these documents could not be read: discharge summary."
+        ],
+        "medical_reasoning": "Dengue fever with thrombocytopenia is an acute infectious disease requiring conservative management and platelet monitoring, which does not match any of the listed specific-waiting-period conditions or permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2023/001001",
+          "plan": "plus",
+          "policy_start_date": "2023-04-01",
+          "admission_date": "2026-11-18",
+          "discharge_date": "2026-11-22",
+          "is_accident": false,
+          "insured_name": "Rohan Mehta",
+          "diagnosis": "Dengue fever with thrombocytopenia",
+          "procedure": "Conservative management, platelet monitoring",
+          "bill": {
+            "patient_name": "Rohan Mehta",
+            "room_type": "Single private room",
+            "days": 4,
+            "room_rent_per_day": 6000,
+            "charges": {
+              "nursing": 4000,
+              "consultation": 6000,
+              "surgery_ot": 0,
+              "investigations": 12000,
+              "pharmacy": 9500,
+              "implants": 0,
+              "consumables": 2500
+            },
+            "total": 58000
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals.",
+            "Parts of these documents could not be read: discharge summary."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Dengue fever with thrombocytopenia is an acute infectious disease requiring conservative management and platelet monitoring, which does not match any of the listed specific-waiting-period conditions or permanent exclusions."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C04",
+      "seconds": 52.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 83500,
+        "admissible_amount": 83500,
+        "copay_amount": 8350,
+        "payable_amount": 75150,
+        "breakdown": {
+          "room_rent": 8000,
+          "associated_charges": 51500,
+          "pharmacy": 6000,
+          "implants": 18000,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 75150,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+        ],
+        "medical_reasoning": "The treatment is for a fracture of the right distal radius resulting from a fall at home, which is an accidental injury. It does not fall under any of the listed specific-waiting-period conditions or permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2024/001004",
+          "plan": "basic",
+          "policy_start_date": "2024-06-01",
+          "admission_date": "2026-11-25",
+          "discharge_date": "2026-11-27",
+          "is_accident": true,
+          "insured_name": "Deepak Joshi",
+          "diagnosis": "Fracture of right distal radius (fall at home)",
+          "procedure": "Open reduction and internal fixation with plate",
+          "bill": {
+            "patient_name": "Deepak Joshi",
+            "room_type": "Twin-sharing room",
+            "days": 2,
+            "room_rent_per_day": 4000,
+            "charges": {
+              "nursing": 2000,
+              "consultation": 5000,
+              "surgery_ot": 40000,
+              "investigations": 4500,
+              "pharmacy": 6000,
+              "implants": 18000,
+              "consumables": 0
+            },
+            "total": 83500
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "The treatment is for a fracture of the right distal radius resulting from a fall at home, which is an accidental injury. It does not fall under any of the listed specific-waiting-period conditions or permanent exclusions."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C06",
+      "seconds": 53.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "hospital_bill",
+          "id_proof"
+        ],
+        "flags": [
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 32500,
+        "admissible_amount": 32500,
+        "copay_amount": 3250,
+        "payable_amount": 29250,
+        "breakdown": {
+          "room_rent": 13500,
+          "associated_charges": 12000,
+          "pharmacy": 7000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "hospital_bill",
+          "id_proof"
+        ],
+        "decision": "payable",
+        "flags": [
+          "copay_applied"
+        ],
+        "payable": 29250,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+        ],
+        "medical_reasoning": "Urinary tract infection with fever treated with IV antibiotics is neither listed under the specific waiting period conditions nor under the permanent exclusions of the policy.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001006",
+          "plan": "basic",
+          "policy_start_date": "2022-02-01",
+          "admission_date": "2026-11-20",
+          "discharge_date": "2026-11-23",
+          "is_accident": false,
+          "insured_name": "Vikram Singh",
+          "diagnosis": "Urinary tract infection with fever",
+          "procedure": "IV antibiotics",
+          "bill": {
+            "patient_name": "Vikram Singh",
+            "room_type": "Twin-sharing room",
+            "days": 3,
+            "room_rent_per_day": 4500,
+            "charges": {
+              "nursing": 2500,
+              "consultation": 4500,
+              "surgery_ot": 0,
+              "investigations": 5000,
+              "pharmacy": 7000,
+              "implants": 0,
+              "consumables": 0
+            },
+            "total": 32500
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Urinary tract infection with fever treated with IV antibiotics is neither listed under the specific waiting period conditions nor under the permanent exclusions of the policy."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C09",
+      "seconds": 52.2,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 120500,
+        "admissible_amount": 65250,
+        "copay_amount": 6525,
+        "payable_amount": 58725,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 40250,
+          "pharmacy": 10000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 58725,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+        ],
+        "medical_reasoning": "Laparoscopic cholecystectomy for symptomatic cholelithiasis (gallstones) does not match any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001009",
+          "plan": "basic",
+          "policy_start_date": "2022-11-01",
+          "admission_date": "2026-11-12",
+          "discharge_date": "2026-11-15",
+          "is_accident": false,
+          "insured_name": "Ananya Das",
+          "diagnosis": "Symptomatic cholelithiasis (gallstones)",
+          "procedure": "Laparoscopic cholecystectomy",
+          "bill": {
+            "patient_name": "Ananya Das",
+            "room_type": "Deluxe single room",
+            "days": 3,
+            "room_rent_per_day": 10000,
+            "charges": {
+              "nursing": 4500,
+              "consultation": 9000,
+              "surgery_ot": 60000,
+              "investigations": 7000,
+              "pharmacy": 10000,
+              "implants": 0,
+              "consumables": 0
+            },
+            "total": 120500
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Laparoscopic cholecystectomy for symptomatic cholelithiasis (gallstones) does not match any of the specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor does it fall under any permanent exclusions."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C13",
+      "seconds": 52.6,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 59000,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "specific_waiting_period"
+        ],
+        "payable": 0,
+        "warnings": [
+          "Patient name differs across documents: claim_form='lakshmi iyer', discharge_summary='lakshmi iyer', hospital_bill='lakshmi lyer', id_proof='lakshmi iyer'",
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals.",
+          "Parts of these documents could not be read: discharge summary."
+        ],
+        "medical_reasoning": "The treatment is phacoemulsification for senile cataract, which directly matches the specific-waiting-period condition 'cataract' under clause 3.2. It does not fall under any permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/PLU/2025/001013",
+          "plan": "plus",
+          "policy_start_date": "2025-10-01",
+          "admission_date": "2026-12-02",
+          "discharge_date": "2026-12-03",
+          "is_accident": false,
+          "insured_name": "Lakshmi Iyer",
+          "diagnosis": "Senile cataract, left eye",
+          "procedure": "Phacoemulsification with foldable IOL implantation (day care)",
+          "bill": {
+            "patient_name": "Lakshmi lyer",
+            "room_type": "Day-care bed",
+            "days": 1,
+            "room_rent_per_day": 3000,
+            "charges": {
+              "nursing": 0,
+              "consultation": 2000,
+              "surgery_ot": 35000,
+              "investigations": 1500,
+              "pharmacy": 2500,
+              "implants": 15000,
+              "consumables": 0
+            },
+            "total": 59000
+          },
+          "warnings": [
+            "Patient name differs across documents: claim_form='lakshmi iyer', discharge_summary='lakshmi iyer', hospital_bill='lakshmi lyer', id_proof='lakshmi iyer'",
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals.",
+            "Parts of these documents could not be read: discharge summary."
+          ],
+          "specific_condition": "cataract",
+          "exclusion": null,
+          "reasoning": "The treatment is phacoemulsification for senile cataract, which directly matches the specific-waiting-period condition 'cataract' under clause 3.2. It does not fall under any permanent exclusions."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C15",
+      "seconds": 49.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [],
+        "decision": "payable",
+        "total_claimed": 39500,
+        "admissible_amount": 39500,
+        "copay_amount": 0,
+        "payable_amount": 39500,
+        "breakdown": {
+          "room_rent": 10000,
+          "associated_charges": 24000,
+          "pharmacy": 4000,
+          "implants": 0,
+          "consumables": 1500
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [],
+        "payable": 39500,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+        ],
+        "medical_reasoning": "The treatment is for a head injury and scalp laceration resulting from an accident, which does not fall under any of the listed specific-waiting-period conditions or permanent exclusions per sections 3.2 and 4.",
+        "claim": {
+          "policy_number": "NGI/PLU/2026/001015",
+          "plan": "plus",
+          "policy_start_date": "2026-11-15",
+          "admission_date": "2026-11-25",
+          "discharge_date": "2026-11-27",
+          "is_accident": true,
+          "insured_name": "Manpreet Kaur",
+          "diagnosis": "Head injury with scalp laceration following road traffic accident",
+          "procedure": "Wound suturing and CT-guided observation",
+          "bill": {
+            "patient_name": "Manpreet Kaur",
+            "room_type": "Single private room",
+            "days": 2,
+            "room_rent_per_day": 5000,
+            "charges": {
+              "nursing": 2000,
+              "consultation": 5000,
+              "surgery_ot": 8000,
+              "investigations": 9000,
+              "pharmacy": 4000,
+              "implants": 0,
+              "consumables": 1500
+            },
+            "total": 39500
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "The treatment is for a head injury and scalp laceration resulting from an accident, which does not fall under any of the listed specific-waiting-period conditions or permanent exclusions per sections 3.2 and 4."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C16",
+      "seconds": 56.0,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "excluded_treatment"
+        ],
+        "decision": "likely_rejected",
+        "total_claimed": 109500,
+        "admissible_amount": 0,
+        "copay_amount": 0,
+        "payable_amount": 0,
+        "breakdown": {}
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "likely_rejected",
+        "flags": [
+          "excluded_treatment"
+        ],
+        "payable": 0,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals.",
+          "Parts of these documents could not be read: discharge summary."
+        ],
+        "medical_reasoning": "The procedure is a cosmetic rhinoplasty performed for an aesthetic dorsal nasal hump, which falls directly under the permanent exclusion for cosmetic or aesthetic surgery per Section 4 of the policy.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001016",
+          "plan": "basic",
+          "policy_start_date": "2022-04-01",
+          "admission_date": "2026-11-19",
+          "discharge_date": "2026-11-20",
+          "is_accident": false,
+          "insured_name": "Pooja Bansal",
+          "diagnosis": "Dorsal nasal hump (aesthetic concern)",
+          "procedure": "Cosmetic rhinoplasty (aesthetic nose reshaping)",
+          "bill": {
+            "patient_name": "Pooja Bansal",
+            "room_type": "Single private room",
+            "days": 1,
+            "room_rent_per_day": 6000,
+            "charges": {
+              "nursing": 1500,
+              "consultation": 5000,
+              "surgery_ot": 90000,
+              "investigations": 3000,
+              "pharmacy": 4000,
+              "implants": 0,
+              "consumables": 0
+            },
+            "total": 109500
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals.",
+            "Parts of these documents could not be read: discharge summary."
+          ],
+          "specific_condition": null,
+          "exclusion": "cosmetic or aesthetic surgery",
+          "reasoning": "The procedure is a cosmetic rhinoplasty performed for an aesthetic dorsal nasal hump, which falls directly under the permanent exclusion for cosmetic or aesthetic surgery per Section 4 of the policy."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C18",
+      "seconds": 54.4,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied"
+        ],
+        "decision": "payable",
+        "total_claimed": 58000,
+        "admissible_amount": 50000,
+        "copay_amount": 5000,
+        "payable_amount": 45000,
+        "breakdown": {
+          "room_rent": 18000,
+          "associated_charges": 19000,
+          "pharmacy": 13000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied"
+        ],
+        "payable": 45000,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+        ],
+        "medical_reasoning": "Acute calculous cholecystitis managed with IV antibiotics and analgesics is an inflammation of the gallbladder, which does not match any of the listed specific waiting period conditions or permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001018",
+          "plan": "basic",
+          "policy_start_date": "2022-09-01",
+          "admission_date": "2026-11-08",
+          "discharge_date": "2026-11-12",
+          "is_accident": false,
+          "insured_name": "Sunita Rao",
+          "diagnosis": "Acute calculous cholecystitis, managed conservatively",
+          "procedure": "IV antibiotics and analgesics",
+          "bill": {
+            "patient_name": "Sunita Rao",
+            "room_type": "Twin-sharing room",
+            "days": 4,
+            "room_rent_per_day": 4500,
+            "charges": {
+              "nursing": 4000,
+              "consultation": 6000,
+              "surgery_ot": 0,
+              "investigations": 9000,
+              "pharmacy": 13000,
+              "implants": 0,
+              "consumables": 8000
+            },
+            "total": 58000
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Acute calculous cholecystitis managed with IV antibiotics and analgesics is an inflammation of the gallbladder, which does not match any of the listed specific waiting period conditions or permanent exclusions."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "C20",
+      "seconds": 54.6,
+      "scores": {
+        "missing_docs": true,
+        "decision": true,
+        "flags": true,
+        "payable": true
+      },
+      "all_correct": true,
+      "expected": {
+        "missing_documents": [
+          "id_proof"
+        ],
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "decision": "payable",
+        "total_claimed": 133500,
+        "admissible_amount": 84188,
+        "copay_amount": 8419,
+        "payable_amount": 75769,
+        "breakdown": {
+          "room_rent": 15000,
+          "associated_charges": 57188,
+          "pharmacy": 12000,
+          "implants": 0,
+          "consumables": 0
+        }
+      },
+      "got": {
+        "missing_documents": [
+          "id_proof"
+        ],
+        "decision": "payable",
+        "flags": [
+          "consumables_not_payable",
+          "copay_applied",
+          "room_rent_exceeded"
+        ],
+        "payable": 75769,
+        "warnings": [
+          "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+        ],
+        "medical_reasoning": "Symptomatic uterine fibroids treated with a total laparoscopic hysterectomy do not fall under any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions.",
+        "claim": {
+          "policy_number": "NGI/BAS/2022/001020",
+          "plan": "basic",
+          "policy_start_date": "2022-01-15",
+          "admission_date": "2026-11-30",
+          "discharge_date": "2026-12-03",
+          "is_accident": false,
+          "insured_name": "Sneha Patil",
+          "diagnosis": "Symptomatic uterine fibroids",
+          "procedure": "Total laparoscopic hysterectomy",
+          "bill": {
+            "patient_name": "Sneha Patil",
+            "room_type": "Deluxe single room",
+            "days": 3,
+            "room_rent_per_day": 8000,
+            "charges": {
+              "nursing": 4500,
+              "consultation": 9000,
+              "surgery_ot": 70000,
+              "investigations": 8000,
+              "pharmacy": 12000,
+              "implants": 0,
+              "consumables": 6000
+            },
+            "total": 133500
+          },
+          "warnings": [
+            "Read from a scan or photo: claim form, discharge summary, hospital bill, id proof, investigation report, pharmacy bill. Please check dates and amounts against the originals."
+          ],
+          "specific_condition": null,
+          "exclusion": null,
+          "reasoning": "Symptomatic uterine fibroids treated with a total laparoscopic hysterectomy do not fall under any of the listed specific-waiting-period conditions (cataract, hernia, knee replacement, kidney stones, sinusitis) nor any of the permanent exclusions."
+        },
+        "scanned_documents": [
+          "claim_form",
+          "discharge_summary",
+          "hospital_bill",
+          "id_proof",
+          "investigation_report",
+          "pharmacy_bill"
+        ]
+      },
+      "error": null
+    }
+  ]
+}

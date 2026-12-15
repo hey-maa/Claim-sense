@@ -17,7 +17,7 @@ Many reimbursement claims in India are cut or rejected for reasons the patient c
 - an **excluded** treatment (cosmetic, dental),
 - **co-pay** and **non-payable consumables**.
 
-ClaimSense reads the policy and the hospital paperwork and answers: *what's missing, which clauses apply, and how much will the insurer pay?*
+ClaimSense reads the hospital paperwork (PDFs, scans or photos) and the policy (an uploaded one, or a built-in demo plan) and answers: *what's missing, which clauses apply, and how much will the insurer pay?*
 
 ## How it works
 
@@ -28,6 +28,7 @@ flowchart LR
     extract --> assemble
     assemble -- "docs missing" --> wait["⏸ wait_for_documents<br/>interrupt() + Postgres"]
     wait -- "resume days later" --> classify
+    assemble -- "policy uploaded" --> confirm["⏸ confirm_policy<br/>interrupt()"] --> interpret
     assemble -- "complete" --> interpret["interpret<br/>(LLM: condition / exclusion)"]
     interpret -- "Send x 5 (parallel)" --> checks["policy checks"]
     checks --> calculate["calculate payout<br/>(plain Python)"]
@@ -38,10 +39,11 @@ flowchart LR
 2. **Extract** fields from every document **in parallel** (`Send`), with Gemini **structured output** into Pydantic schemas.
 3. **Assemble** one claim, run cross-document checks (patient name, bill totals), and work out which documents are required.
 4. If something is missing, **`interrupt()`**: the state is checkpointed to **Postgres (Neon)** and the process can exit. Days later, `Command(resume=...)` with the new upload continues the same thread, and the graph **loops** back to classification.
-5. **Interpret** the diagnosis and procedure against the policy wording (e.g. *phacoemulsification* → cataract → 24-month waiting period).
-6. Run **five policy checks in parallel** (`Send`); a reducer merges their findings.
-7. **Calculate** the payout with deterministic rules. **The LLM never does arithmetic.**
-8. **Pause for human review** (`interrupt()`), then finalise.
+5. If a **policy document** was uploaded, Gemini reads its rules, each with the sentence and page that proves it, and the graph **pauses for a person to confirm or correct them**. If the plan is unknown and no policy was uploaded, the graph asks for it like any other missing document.
+6. **Interpret** the diagnosis and procedure against the policy wording (e.g. *phacoemulsification* → cataract → 24-month waiting period).
+7. Run **five policy checks in parallel** (`Send`); a reducer merges their findings.
+8. **Calculate** the payout with deterministic rules. **The LLM never does arithmetic.**
+9. **Pause for human review** (`interrupt()`), then finalise.
 
 ### Why LangGraph instead of a LangChain chain
 
@@ -56,6 +58,8 @@ flowchart LR
 ## Guardrails against LLM errors
 
 - **Grounding check.** Every date and rupee amount Gemini extracts must literally appear in the document text. If one doesn't, the document is re-extracted once; if it still doesn't match, the reviewer sees *"please verify ..."* instead of the agent silently trusting it. (This came from a real eval failure where a policy start date was misread.)
+- **Policy rules need proof.** Code checks that each quoted sentence really is in the policy and really contains the number. A rule that fails is left blank for the person to fill in, never assumed.
+- **Scans are flagged.** Scanned text is written by the LLM too, so the grounding check can't fully vouch for it; the reviewer is told which documents to compare with the originals.
 - **Closed label sets.** Medical interpretation must choose from the policy's own lists of conditions and exclusions; any other answer is discarded.
 - **Deterministic money.** Payouts are computed in Python with `Decimal`, checked against an independently written answer key.
 - **Cross-document consistency.** Name mismatches and bill totals that don't add up become reviewer warnings.
@@ -82,6 +86,18 @@ Model: `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`). Per-case resu
 
 Re-run: `uv run python scripts/evaluate.py --extractor llm` (or `--extractor rules` for the regex baseline).
 
+### Scans and uploaded policies
+
+| Test (real Gemini, `gemini-3.5-flash-lite`) | Result |
+|---|---|
+| 9 claims (one per scenario) turned into grey, tilted, noisy scans and photos | 9/9 exact payout, ~53 s each |
+| 4 normal PDF claims re-run after the prompt changes | 4/4 exact payout |
+| Policy rules read from 3 fictional policies | 23/24 fields |
+
+The missed field matters: on a policy showing both dates, Gemini took the start of the *current policy period* as the date cover *first* began, which would wrongly re-apply waiting periods. Rewording the prompt did not fix it. The code now flags any start date whose quote contains two dates and leaves the field blank for the person. The scans are synthetic and cleaner than many real ones, so treat these as small-sample results.
+
+Re-run: `uv run python scripts/evaluate.py --scanned --cases C09` and `uv run python scripts/evaluate_policy.py`.
+
 ## Tech stack
 
 LangGraph · Gemini (via `langchain-google-genai`, structured output) · Postgres on Neon (LangGraph checkpointer) · FastAPI · Streamlit · Docker · Render · Streamlit Community Cloud · pytest
@@ -93,7 +109,7 @@ LangGraph · Gemini (via `langchain-google-genai`, structured output) · Postgre
 cp .env.example .env            # fill in GOOGLE_API_KEY and DATABASE_URL
 uv sync
 
-uv run pytest                   # 30 tests, offline (rule-based extractor, in-memory checkpointer)
+uv run pytest                   # 65 tests, offline (rule-based extractor, in-memory checkpointer)
 
 # the multi-day pause/resume demo: three separate processes, state lives in Postgres
 uv run python scripts/run_case.py start   C20      # pauses: id_proof missing
@@ -109,9 +125,10 @@ uv run streamlit run ui/app.py
 
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/claims` | upload PDFs, start a claim |
+| `POST` | `/claims` | upload PDFs, scans or photos, start a claim |
 | `GET` | `/claims/{id}` | status, findings, assessment |
 | `POST` | `/claims/{id}/documents` | upload missing documents → resumes the graph |
+| `POST` | `/claims/{id}/policy` | confirm or correct the rules read from an uploaded policy |
 | `POST` | `/claims/{id}/review` | `{"decision": "approve" \| "reject", "note": ""}` |
 | `GET` | `/samples` · `POST /samples/{case}/start` | run a bundled synthetic case |
 
@@ -126,6 +143,7 @@ src/claimsense/
   rules.py          required documents, policy checks, payout maths (no LLM)
   extractors.py     extractor interface + regex baseline
   llm_extractor.py  Gemini structured-output extractor + grounding check
+  policy_extractor.py  policy rules with quotes, checks, confirmation form
   service.py        start / upload / review / status; Postgres checkpointer
   api.py            FastAPI
 ui/app.py           Streamlit front end
@@ -136,8 +154,9 @@ tests/              graph, API and grounding tests
 
 ## Limitations and next steps
 
-- Text-based PDFs only; scanned bills would need OCR or a vision model.
-- Two synthetic policies; real policy wordings vary widely (next: RAG over many policies).
+- Tested only on synthetic documents, not on real hospital bills or real policy wordings.
+- Uploaded policies: ICU limits, per-treatment caps and sum insured already used are not modelled.
+- Anyone with a claim's link can open it: there are no user accounts. Not suitable for real medical documents.
 - Pre-existing-disease detection from medical history is not modelled yet.
 - Synchronous requests (~20-30 s per claim with the LLM); a production version would queue work and stream progress.
 

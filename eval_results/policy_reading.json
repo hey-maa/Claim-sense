@@ -1,0 +1,355 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "correct": 23,
+  "total": 24,
+  "results": [
+    {
+      "policy": "basic",
+      "wrong": {},
+      "flagged": {
+        "policy_start_date": "not found in the policy"
+      },
+      "evidence": [
+        {
+          "rule": "policy_start_date",
+          "value": null,
+          "quote": null,
+          "page": null,
+          "problem": "not found in the policy"
+        },
+        {
+          "rule": "sum_insured",
+          "value": 500000,
+          "quote": "Sum Insured: Rs. 5,00,000 per policy year.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "room_rent_limit",
+          "value": 1.0,
+          "quote": "Room rent, boarding and nursing expenses are payable up to 1% of the Sum Insured per day (i.e. Rs. 5,000 per day).",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "copay_percent",
+          "value": 10,
+          "quote": "A co-payment of 10% applies to every admissible claim.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "consumables_payable",
+          "value": false,
+          "quote": "Medical consumables (gloves, syringes, masks, kits and similar non-medical items) are not payable and will be deducted from the claim.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "initial_waiting_days",
+          "value": 30,
+          "quote": "Any illness contracted within 30 days of the first policy start date is not covered.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "ped_waiting_months",
+          "value": 48,
+          "quote": "Pre-existing diseases are covered after 48 months of continuous coverage.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: cataract",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: hernia",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: knee replacement",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: kidney stones",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: sinusitis",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: cosmetic or aesthetic surgery",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: dental treatment",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: infertility treatment",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: self-inflicted injury",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        }
+      ]
+    },
+    {
+      "policy": "plus",
+      "wrong": {},
+      "flagged": {
+        "policy_start_date": "not found in the policy"
+      },
+      "evidence": [
+        {
+          "rule": "policy_start_date",
+          "value": null,
+          "quote": null,
+          "page": null,
+          "problem": "not found in the policy"
+        },
+        {
+          "rule": "sum_insured",
+          "value": 1000000,
+          "quote": "Sum Insured: Rs. 10,00,000 per policy year.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "room_rent_limit",
+          "value": "no limit",
+          "quote": "Room rent: no limit.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "copay_percent",
+          "value": 0,
+          "quote": "No co-payment applies.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "consumables_payable",
+          "value": true,
+          "quote": "Medical consumables (gloves, syringes, masks, kits and similar non-medical items) are payable.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "initial_waiting_days",
+          "value": 30,
+          "quote": "Any illness contracted within 30 days of the first policy start date is not covered.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "ped_waiting_months",
+          "value": 36,
+          "quote": "Pre-existing diseases are covered after 36 months of continuous coverage.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: cataract",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: hernia",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: knee replacement",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: kidney stones",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: sinusitis",
+          "value": 24,
+          "quote": "The following conditions are covered only after 24 months of continuous coverage: cataract, hernia, knee replacement, kidney stones, sinusitis.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: cosmetic or aesthetic surgery",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: dental treatment",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: infertility treatment",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: self-inflicted injury",
+          "value": true,
+          "quote": "The Company shall not be liable for: cosmetic or aesthetic surgery; dental treatment; infertility treatment; self-inflicted injury.",
+          "page": 1,
+          "problem": null
+        }
+      ]
+    },
+    {
+      "policy": "hard",
+      "wrong": {
+        "policy_start_date": {
+          "expected": "2023-06-15",
+          "got": null
+        }
+      },
+      "flagged": {
+        "policy_start_date": "the quoted sentence has more than one date; check this is when cover first began",
+        "copay_percent": "not found in the policy"
+      },
+      "evidence": [
+        {
+          "rule": "policy_start_date",
+          "value": "2026-06-15",
+          "quote": "Policy period: 15/06/2026 to 14/06/2027.",
+          "page": 1,
+          "problem": "the quoted sentence has more than one date; check this is when cover first began"
+        },
+        {
+          "rule": "sum_insured",
+          "value": 750000,
+          "quote": "Sum Insured: Rs 7.5 Lakh.",
+          "page": 1,
+          "problem": null
+        },
+        {
+          "rule": "room_rent_limit",
+          "value": 2.0,
+          "quote": "C.1 Room, boarding and nursing as charged by the Hospital, subject to a ceiling of 2% of Sum Insured per day.",
+          "page": 2,
+          "problem": null
+        },
+        {
+          "rule": "copay_percent",
+          "value": null,
+          "quote": null,
+          "page": null,
+          "problem": "not found in the policy"
+        },
+        {
+          "rule": "consumables_payable",
+          "value": true,
+          "quote": "C.3 Items of a personal or disposable nature such as gloves, gowns and syringes shall be reimbursed in full.",
+          "page": 2,
+          "problem": null
+        },
+        {
+          "rule": "initial_waiting_days",
+          "value": 30,
+          "quote": "D.1 No claim is admissible for any disease manifesting in the first 30 days from inception, other than injury.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "ped_waiting_months",
+          "value": 36,
+          "quote": "D.4 Any pre-existing disease is covered once 36 months of continuous cover have elapsed.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: cataract",
+          "value": 12,
+          "quote": "D.2 Expenses for cataract and benign prostatic hypertrophy are payable only after 1 year of continuous cover.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: benign prostatic hypertrophy",
+          "value": 12,
+          "quote": "D.2 Expenses for cataract and benign prostatic hypertrophy are payable only after 1 year of continuous cover.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "waiting period: joint replacement surgery",
+          "value": 36,
+          "quote": "D.3 Expenses for joint replacement surgery are payable only after 3 years of continuous cover.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: bariatric surgery",
+          "value": true,
+          "quote": "D.5 We will never pay for: (a) bariatric surgery; (b) refractive error correction; (c) unproven treatments.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: refractive error correction",
+          "value": true,
+          "quote": "D.5 We will never pay for: (a) bariatric surgery; (b) refractive error correction; (c) unproven treatments.",
+          "page": 3,
+          "problem": null
+        },
+        {
+          "rule": "exclusion: unproven treatments",
+          "value": true,
+          "quote": "D.5 We will never pay for: (a) bariatric surgery; (b) refractive error correction; (c) unproven treatments.",
+          "page": 3,
+          "problem": null
+        }
+      ]
+    }
+  ]
+}

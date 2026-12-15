@@ -13,6 +13,8 @@ import re
 from datetime import datetime
 from typing import Any, Protocol
 
+from claimsense.policy_extractor import PolicyRules
+
 
 ILLEGIBLE = "[illegible]"  # what transcribe() writes where a scan can't be read
 
@@ -31,6 +33,8 @@ class Extractor(Protocol):
     def classify(self, filename: str, text: str) -> str | None: ...
 
     def extract(self, doc_type: str, text: str) -> dict[str, Any]: ...
+
+    def extract_policy(self, pages: list[str]) -> PolicyRules: ...
 
     def interpret_medical(self, claim: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any]:
         """Return {"specific_condition": str|None, "exclusion": str|None}."""
@@ -90,6 +94,8 @@ TITLE_TO_TYPE = [
     ("pharmacy bill", "pharmacy_bill"),
     ("investigation report", "investigation_report"),
     ("identity card", "id_proof"),
+    ("policy wording", "policy_document"),
+    ("policy schedule", "policy_document"),
 ]
 
 BILL_LABELS = {
@@ -138,6 +144,9 @@ class RuleBasedExtractor:
     def extract(self, doc_type: str, text: str) -> dict[str, Any]:
         text = clean(text)
         return getattr(self, f"_{doc_type}")(text)
+
+    def extract_policy(self, pages: list[str]) -> PolicyRules:
+        return PolicyRules.empty()  # regexes can't read arbitrary policies: the person fills in the form
 
     # --- per document type -------------------------------------------------
 

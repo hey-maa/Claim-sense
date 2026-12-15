@@ -22,7 +22,8 @@ from langgraph.types import Command
 from pypdf import PdfReader
 
 from claimsense.extractors import Extractor, ScansNotSupported, clean
-from claimsense.state import Upload
+from claimsense.policy_extractor import ConfirmedPolicy
+from claimsense.state import PAGE_BREAK, Upload
 
 load_dotenv()
 log = logging.getLogger(__name__)
@@ -104,7 +105,7 @@ def read_upload(filename: str, data: bytes, extractor: Extractor | None = None) 
         except Exception as e:  # noqa: BLE001 - pypdf raises many types on damaged files
             raise UnreadableDocument(f"{filename} is damaged or password-protected") from e
         if pages and all(len(re.sub(r"\W", "", clean(p))) >= MIN_PAGE_CHARS for p in pages):
-            return Upload(filename=filename, text="\n".join(pages))
+            return Upload(filename=filename, text=PAGE_BREAK.join(pages))
         if len(pages) > MAX_SCAN_PAGES:
             raise UnreadableDocument(f"{filename} has {len(pages)} pages; scans are limited to {MAX_SCAN_PAGES}")
     if extractor is None:
@@ -172,6 +173,14 @@ def require_awaiting_documents(graph, claim_id: str) -> None:
 def add_documents(graph, claim_id: str, uploads: list[Upload]) -> dict[str, Any]:
     require_awaiting_documents(graph, claim_id)
     graph.invoke(Command(resume={"uploads": uploads}), _config(claim_id))
+    return status(graph, claim_id)
+
+
+def confirm_policy(graph, claim_id: str, policy: ConfirmedPolicy) -> dict[str, Any]:
+    current = status(graph, claim_id)
+    if current["status"] != "awaiting_policy_confirmation":
+        raise ClaimError(f"claim {claim_id!r} has no policy to confirm (status: {current['status']})")
+    graph.invoke(Command(resume=policy.model_dump(mode="json")), _config(claim_id))
     return status(graph, claim_id)
 
 

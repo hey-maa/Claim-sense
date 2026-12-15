@@ -40,6 +40,7 @@ SCENARIOS = {
 }
 STATUS_BADGE = {
     "awaiting_documents": ("⏸️ Waiting for documents", "orange"),
+    "awaiting_policy_confirmation": ("📋 Confirm the policy rules", "violet"),
     "awaiting_review": ("👀 Ready for review", "blue"),
     "approved": ("✅ Approved", "green"),
     "rejected": ("❌ Rejected", "red"),
@@ -121,7 +122,8 @@ with st.sidebar:
         st.rerun()
 
     st.subheader("Or upload your documents")
-    st.caption("PDFs, scans or photos (JPG, PNG), up to 5 MB each")
+    st.caption("PDFs, scans or photos (JPG, PNG), up to 5 MB each. "
+               "Include the policy document to check against its own rules.")
     files = st.file_uploader("Claim documents", type=FILE_TYPES, accept_multiple_files=True,
                              label_visibility="collapsed")
     if st.button("Start claim", disabled=not files, use_container_width=True):
@@ -147,13 +149,13 @@ if not claim:
         "Many Indian health-insurance claims are cut or rejected for reasons the patient could have seen "
         "coming: a **missing document**, a room **above the rent cap** (which shrinks *every* related "
         "charge), a **waiting period** that hasn't ended, or an **excluded** treatment.\n\n"
-        "ClaimSense reads the claim documents, checks them against one of two built-in demo policies, "
+        "ClaimSense reads the claim documents, checks them against your uploaded policy or a built-in demo plan, "
         "and tells you what's missing, which clauses apply, "
         "and roughly what the insurer will pay **before** you file.\n\n"
         "👈 Pick a sample case to see it work."
     )
     st.caption(
-        "Demo only: it knows two fictional policies, so it can't assess a real claim. "
+        "Demo only: an estimate, not insurance advice. "
         "Please don't upload real medical documents."
     )
     with st.expander("How it works (LangGraph)", expanded=True):
@@ -162,9 +164,10 @@ digraph {
   rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eef3fb", fontname="Helvetica", fontsize=11];
   classify -> extract [label="parallel x N (Send)"]; extract -> assemble;
   assemble -> wait [label="docs missing"]; wait -> classify [label="resume days later"];
-  assemble -> interpret [label="complete"]; interpret -> checks [label="parallel x 5 (Send)"];
+  assemble -> interpret [label="complete"]; assemble -> confirm [label="policy uploaded"]; confirm -> interpret; interpret -> checks [label="parallel x 5 (Send)"];
   checks -> calculate -> report -> review -> done;
   wait [label="⏸ wait for documents\\n(interrupt + Postgres)", fillcolor="#fff1d6"];
+  confirm [label="⏸ confirm policy rules\\n(interrupt)", fillcolor="#fff1d6"];
   review [label="⏸ human review\\n(interrupt)", fillcolor="#fff1d6"];
   checks [label="policy checks"]; calculate [label="calculate payout\\n(plain Python, no LLM)"];
 }""")
@@ -204,6 +207,63 @@ if claim["status"] == "awaiting_documents":
             with st.spinner("Resuming the claim..."):
                 open_claim(api("POST", f"/samples/{sample}/upload-late/{claim['claim_id']}"), sample)
             st.rerun()
+    st.stop()
+
+# --- confirm the rules read from an uploaded policy --------------------------
+if claim["status"] == "awaiting_policy_confirmation":
+    ask = claim["waiting_for"][0]
+    d, evidence = ask["draft"], ask["evidence"]
+    st.subheader("Check the rules we read from your policy")
+    st.info("The payout depends on these. Compare each one with its quote, then correct and confirm below.")
+    for r in sorted(evidence, key=lambda r: r["problem"] is None):
+        value = "" if r["rule"].startswith("exclusion") else f": {r['value']}"
+        where = f"page {r['page']}" if r["page"] else "no page"
+        st.markdown(f"{'⚠️' if r['problem'] else '✅'} **{r['rule'].replace('_', ' ')}**{value}"
+                    + (f" ({r['problem']})" if r["problem"] else ""))
+        if r["quote"]:
+            st.caption(f"{where}: “{r['quote']}”")
+
+    KINDS = {"rupees_per_day": "Rupees per day", "percent_of_sum_insured": "% of sum insured per day",
+             "no_limit": "No limit"}
+    with st.form("policy"):
+        left, right = st.columns(2)
+        plan_name = left.text_input("Plan name", d["plan_name"])
+        start = right.text_input("First policy start date (YYYY-MM-DD)", d["policy_start_date"] or "")
+        total = left.number_input("Sum insured (₹)", min_value=1, value=d["sum_insured"], step=50000)
+        copay = right.number_input("Co-pay (%)", 0, 100, value=d["copay_percent"])
+        room = d["room_rent_limit"]
+        kind = left.selectbox("Room rent limit", list(KINDS), format_func=KINDS.get, placeholder="Choose",
+                              index=list(KINDS).index(room["kind"]) if room["kind"] in KINDS else None)
+        room_value = right.number_input("Room limit value (leave empty for no limit)", min_value=0.0,
+                                        value=float(room["value"]) if room["value"] else None)
+        days = left.number_input("Initial waiting period (days)", min_value=0, value=d["initial_waiting_days"])
+        consumables = right.selectbox("Are consumables paid?", [True, False], placeholder="Choose",
+                                      format_func={True: "Yes", False: "No"}.get,
+                                      index={True: 0, False: 1}.get(d["consumables_payable"]))
+        conditions = left.text_area("Illnesses with a waiting period (one per line, as name: months)", height=180,
+                                    value="\n".join(f"{k}: {v or ''}" for k, v in d["waiting_conditions"].items()))
+        exclusions = right.text_area("Never covered (one per line)", "\n".join(d["exclusions"]), height=180)
+        confirmed = st.form_submit_button("Confirm rules and continue", type="primary")
+    if confirmed:
+        lines = [ln.rpartition(":") for ln in conditions.splitlines() if ln.strip()]
+        bad = [n or m for n, _, m in lines if not n.strip() or not m.strip().isdigit() or int(m) < 1]
+        empty = [label for label, v in [("sum insured", total), ("co-pay", copay), ("start date", start),
+                                        ("room rent limit", kind), ("initial waiting period", days),
+                                        ("consumables", consumables)] if v is None or v == ""]
+        if kind and kind != "no_limit" and not room_value:
+            empty.append("room limit value")
+        if empty or bad:
+            st.error(" ".join(([f"Please fill in: {', '.join(empty)}."] if empty else [])
+                              + ([f"Add the months for: {', '.join(bad)}."] if bad else [])))
+            st.stop()
+        body = {"plan_name": plan_name, "policy_start_date": start, "sum_insured": total, "copay_percent": copay,
+                "room_rent_limit": {"kind": kind, "value": None if kind == "no_limit" else room_value},
+                "initial_waiting_days": days, "consumables_payable": consumables,
+                "waiting_conditions": {n.strip(): int(m) for n, _, m in lines},
+                "exclusions": [e.strip() for e in exclusions.splitlines() if e.strip()]}
+        with st.spinner("Checking the claim against these rules..."):
+            open_claim(api("POST", f"/claims/{claim['claim_id']}/policy", json=body), st.session_state.get("sample"))
+        st.rerun()
     st.stop()
 
 # --- assessment --------------------------------------------------------------

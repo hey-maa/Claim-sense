@@ -16,6 +16,9 @@ def merge_dicts(left: dict | None, right: dict | None) -> dict:
     return {**(left or {}), **(right or {})}
 
 
+PAGE_BREAK = "\f"  # separates pages inside a document's text, so policy rules can cite a page
+
+
 class Upload(TypedDict):
     filename: str
     text: str
@@ -29,7 +32,8 @@ class Finding(TypedDict):
     clause: str  # policy section the finding rests on
 
 
-Status = Literal["processing", "awaiting_documents", "awaiting_review", "approved", "rejected"]
+Status = Literal["processing", "awaiting_documents", "awaiting_policy_confirmation", "awaiting_review",
+                 "approved", "rejected"]
 
 
 class ClaimState(TypedDict, total=False):

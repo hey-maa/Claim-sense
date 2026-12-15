@@ -25,6 +25,7 @@ from starlette.concurrency import run_in_threadpool
 from claimsense import service
 from claimsense.extractors import Extractor, get_extractor
 from claimsense.graph import build_graph
+from claimsense.policy_extractor import ConfirmedPolicy
 
 CLAIMS_DIR = Path(__file__).resolve().parents[2] / "data" / "claims"
 MAX_FILES = 10
@@ -120,6 +121,11 @@ def create_app(checkpointer=None, extractor: Extractor | None = None) -> FastAPI
         await run_in_threadpool(call, service.require_awaiting_documents, graph(request), claim_id)
         uploads = await read_uploads(request, files)
         return await run_in_threadpool(call, service.add_documents, graph(request), claim_id, uploads)
+
+    @app.post("/claims/{claim_id}/policy", dependencies=protected)
+    def confirm_policy(request: Request, claim_id: str, body: ConfirmedPolicy):
+        """Confirm (or correct) the rules read from an uploaded policy, then continue the claim."""
+        return call(service.confirm_policy, graph(request), claim_id, body)
 
     @app.post("/claims/{claim_id}/review", dependencies=protected)
     def review_claim(request: Request, claim_id: str, body: ReviewIn):

@@ -22,15 +22,23 @@ from langgraph.types import Send, interrupt
 
 from claimsense.extractors import ILLEGIBLE, Extractor, get_extractor
 from claimsense.report import render_report
+from claimsense.policy_extractor import (
+    ConfirmedPolicy,
+    PolicyRules,
+    check_rules,
+    clause_for,
+    draft_policy,
+    to_policy,
+)
 from claimsense.rules import (
     CHECK_FUNCS,
     CHECKS,
     compute_assessment,
-    load_policy,
     missing_documents,
     plan_from_code,
+    policy_for,
 )
-from claimsense.state import ClaimState
+from claimsense.state import PAGE_BREAK, ClaimState
 
 
 def build_graph(checkpointer=None, extractor: Extractor | None = None):
@@ -43,7 +51,7 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
             doc_type = ex.classify(up["filename"], up["text"])
             if doc_type:
                 # Two photos of one bill arrive as two files: join them, don't overwrite page 1.
-                documents[doc_type] = "\n\n".join(filter(None, [documents.get(doc_type), up["text"]]))
+                documents[doc_type] = PAGE_BREAK.join(filter(None, [documents.get(doc_type), up["text"]]))
                 if up.get("scanned") and doc_type not in scanned:
                     scanned.append(doc_type)
             else:
@@ -66,7 +74,12 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
 
     # -- 2. extract fields (runs once per document, in parallel) ---------------
     def extract(payload: dict) -> dict:
-        fields = ex.extract(payload["doc_type"], payload["text"])
+        if payload["doc_type"] == "policy_document":
+            pages = payload["text"].split(PAGE_BREAK)
+            rules = ex.extract_policy(pages)
+            fields = {"rules": rules.model_dump(mode="json"), "evidence": check_rules(rules, pages)}
+        else:
+            fields = ex.extract(payload["doc_type"], payload["text"])
         return {"extracted": {payload["doc_type"]: fields}}  # merged by the merge_dicts reducer
 
     # -- 3. merge into one claim and check completeness ------------------------
@@ -89,16 +102,22 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
             "warnings": consistency_warnings(ext) + scan_warnings(state),
         }
         missing = missing_documents(set(state.get("documents") or {}), bill)
+        has_policy = "policy_document" in ext
+        if cf and not claim["plan"] and not has_policy:
+            missing.append("policy_document")  # unknown plan: we need its rules
         return {
             "claim": claim,
             "missing_documents": missing,
             # Status is written here, not in wait_for_documents: a node that
             # interrupts does not get to return a state update.
-            "status": "awaiting_documents" if missing else "processing",
+            "status": ("awaiting_documents" if missing
+                       else "awaiting_policy_confirmation" if has_policy else "processing"),
         }
 
     def route_after_assemble(state: ClaimState) -> str:
-        return "wait_for_documents" if state["missing_documents"] else "interpret"
+        if state["missing_documents"]:
+            return "wait_for_documents"
+        return "confirm_policy" if "policy_document" in state["extracted"] else "interpret"
 
     # -- 4a. pause until the user uploads the missing documents ----------------
     def wait_for_documents(state: ClaimState) -> dict:
@@ -112,10 +131,28 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
         })
         return {"pending_uploads": resume.get("uploads", [])}
 
-    # -- 4b. medical interpretation (which condition / exclusion is this?) ----
+    # -- 4b. a person confirms the rules read from an uploaded policy -----------
+    def confirm_policy(state: ClaimState) -> dict:
+        doc, claim = state["extracted"]["policy_document"], state["claim"]
+        rules = PolicyRules.model_validate(doc["rules"])
+        draft = draft_policy(rules, doc["evidence"], claim.get("policy_start_date"))
+        answer = interrupt({
+            "type": "confirm_policy",
+            "draft": draft,
+            "evidence": doc["evidence"],
+            "message": "Check each rule against its quote, correct it if needed, then confirm.",
+        })
+        policy = to_policy(ConfirmedPolicy.model_validate(answer), draft, doc["evidence"])
+        return {
+            "claim": {**claim, "policy": policy, "plan": policy["plan_name"],
+                      "policy_start_date": policy["policy_start_date"]},
+            "status": "processing",
+        }
+
+    # -- 4c. medical interpretation (which condition / exclusion is this?) ----
     def interpret(state: ClaimState) -> dict:
         claim = state["claim"]
-        medical = ex.interpret_medical(claim, load_policy(claim["plan"]))
+        medical = ex.interpret_medical(claim, policy_for(claim))
         return {"claim": {**claim, **medical}}
 
     def fan_out_checks(state: ClaimState):
@@ -124,13 +161,16 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
     # -- 5. one policy rule per branch, in parallel ----------------------------
     def run_check(payload: dict) -> dict:
         claim = payload["claim"]
-        finding = CHECK_FUNCS[payload["check"]](claim, load_policy(claim["plan"]))
+        policy = policy_for(claim)
+        finding = CHECK_FUNCS[payload["check"]](claim, policy)
+        if "sources" in policy:  # cite the uploaded policy's own words, not our demo clause numbers
+            finding["clause"] = clause_for(payload["check"], claim, policy)
         return {"findings": [finding]}  # appended by the operator.add reducer
 
     # -- 6. deterministic payout ------------------------------------------------
     def calculate(state: ClaimState) -> dict:
         claim = state["claim"]
-        return {"assessment": compute_assessment(claim, load_policy(claim["plan"]), state["findings"])}
+        return {"assessment": compute_assessment(claim, policy_for(claim), state["findings"])}
 
     def draft_report(state: ClaimState) -> dict:
         return {
@@ -157,6 +197,7 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
     g.add_node("extract", extract)
     g.add_node("assemble", assemble)
     g.add_node("wait_for_documents", wait_for_documents)
+    g.add_node("confirm_policy", confirm_policy)
     g.add_node("interpret", interpret)
     g.add_node("run_check", run_check)
     g.add_node("calculate", calculate)
@@ -167,8 +208,9 @@ def build_graph(checkpointer=None, extractor: Extractor | None = None):
     g.add_edge(START, "classify")
     g.add_conditional_edges("classify", fan_out_extraction, ["extract", "assemble"])
     g.add_edge("extract", "assemble")
-    g.add_conditional_edges("assemble", route_after_assemble, ["wait_for_documents", "interpret"])
+    g.add_conditional_edges("assemble", route_after_assemble, ["wait_for_documents", "confirm_policy", "interpret"])
     g.add_edge("wait_for_documents", "classify")  # the loop
+    g.add_edge("confirm_policy", "interpret")
     g.add_conditional_edges("interpret", fan_out_checks, ["run_check"])
     g.add_edge("run_check", "calculate")
     g.add_edge("calculate", "draft_report")
