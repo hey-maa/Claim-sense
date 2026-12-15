@@ -143,9 +143,14 @@ if not claim:
         "Many Indian health-insurance claims are cut or rejected for reasons the patient could have seen "
         "coming: a **missing document**, a room **above the rent cap** (which shrinks *every* related "
         "charge), a **waiting period** that hasn't ended, or an **excluded** treatment.\n\n"
-        "ClaimSense reads your policy and hospital documents, tells you what's missing, which clauses apply, "
+        "ClaimSense reads the claim documents, checks them against one of two built-in demo policies, "
+        "and tells you what's missing, which clauses apply, "
         "and roughly what the insurer will pay **before** you file.\n\n"
         "👈 Pick a sample case to see it work."
+    )
+    st.caption(
+        "Demo only: it knows two fictional policies and reads text PDFs, not scans. "
+        "Please don't upload real medical documents."
     )
     with st.expander("How it works (LangGraph)", expanded=True):
         st.graphviz_chart("""
